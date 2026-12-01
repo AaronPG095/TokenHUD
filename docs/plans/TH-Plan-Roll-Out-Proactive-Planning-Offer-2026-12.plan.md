@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Roll Out Proactive Planning Offer
 ticket: https://app.notion.com/p/TH-Plan-Feature-Roll-Out-Proactive-Planning-Offer-4290b9c6786f81539367f0816a7f7ed5
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -18,6 +18,7 @@ reviewVerdict: pass
 reviewSession: 01a23178-0c2e-7131-bfb8-33c3fc72d1d9
 baseBranch: main
 reviewFingerprint: f286ae6864579de576ca95fd430d04a225502d336a9c4ad42d69364f2dde4820
+pr: https://github.com/AaronPG095/TokenHUD/pull/22
 ---
 
 # Roll Out Proactive Planning Offer
