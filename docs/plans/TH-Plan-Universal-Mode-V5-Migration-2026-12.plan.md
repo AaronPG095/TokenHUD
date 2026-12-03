@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Universal Mode V5 Migration
 ticket: https://app.notion.com/p/TH-Plan-Feature-Universal-Mode-V5-Migration-42b0b9c6786f810db599f5426eddb0fb
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: wave2-universal-audit
 reviewTestDropReason: Intentional removal of vendored scripts/ticket.test.mjs during Universal Mode migration
 baseBranch: main
 reviewFingerprint: 4a6478d81b90cfda90f27257e732389fe0e5926f0ce2159f01af5ef3d9c99490
+pr: https://github.com/AaronPG095/TokenHUD/pull/23
 ---
 # Universal Mode V5 Migration
 
