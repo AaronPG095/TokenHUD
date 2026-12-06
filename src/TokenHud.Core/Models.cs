@@ -135,7 +135,10 @@ public sealed record UsageSnapshot(
     long? ModelContextWindow,
     AccountQuota? Quota,
     bool HasContext = true,
-    bool HasSessionTotal = true);
+    bool HasSessionTotal = true)
+{
+    public DateTimeOffset ContextObservedAt { get; init; } = Timestamp;
+}
 
 public sealed record ThreadRecord(
     string Id,
@@ -178,7 +181,10 @@ public sealed record ThreadBreakdown(
     ThreadRecord Thread,
     UsageSnapshot? Latest,
     ContextAnalysis Analysis,
-    int Depth);
+    int Depth)
+{
+    public ResolvedContextBudget Budget { get; init; } = ResolvedContextBudget.Default;
+}
 
 public sealed record ChatUsage(
     ThreadRecord Root,
@@ -187,7 +193,10 @@ public sealed record ChatUsage(
     TokenBreakdown TreeConsumption,
     IReadOnlyList<ThreadBreakdown> Threads,
     ThreadBreakdown? HighestChild,
-    DateTimeOffset LastObservedActivity);
+    DateTimeOffset LastObservedActivity)
+{
+    public ResolvedContextBudget Budget { get; init; } = ResolvedContextBudget.Default;
+}
 
 public sealed record HudSnapshot(
     ChatUsage? Tracked,
