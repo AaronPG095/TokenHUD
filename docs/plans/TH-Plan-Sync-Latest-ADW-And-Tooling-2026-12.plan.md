@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Sync-Latest-ADW-And-Tooling-2026-12
 agent: Codex
 branch: codex/sync-latest-adw-tooling
 worktree: TokenHUD
+reviewedBy: Gemini
+reviewVerdict: warn
+reviewSession: 659b0504-9558-4ad3-8359-967cf39ed9b1
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: 87ce6fe787b8e8a30bd98cadf61a14f59922854d1818ab0b7e063e8301fe652c
 ---
 # Sync Latest ADW And Tooling
 
@@ -58,3 +64,4 @@ Aaron requested tooling sync and `/adw-loop` using Codex on 2026-12-27.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 09:56 UTC, Gemini (review: warn): AGENTS.md conflict marker removed, ticket.config.json updated cleanly, adw-hook.mjs supports session-start and prompt-guard; upstream handleStop fallback for universal mode noted as non-blocking follow-up. [reviewer: 659b0504-9558-4ad3-8359-967cf39ed9b1]
