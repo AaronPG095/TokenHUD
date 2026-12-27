@@ -21,4 +21,3 @@ Pre-push guardrail: `adw hook install`. Universal CLI: `AI-Dev-Workflow`.
 ## TokenHUD ticketing
 
 In Notion mode, use the workflow CLI to create and update tickets. If a ticket command fails, stop at that step and report the error.
->>>>>>> origin/main

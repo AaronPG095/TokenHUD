@@ -2,33 +2,54 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/hooks/adw-hook.mjs pre-tool"
+            "command": "node scripts/hooks/adw-hook.mjs pre-tool --client claude"
           }
-        ]
+        ],
+        "matcher": "*"
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/hooks/adw-hook.mjs post-tool"
+            "command": "node scripts/hooks/adw-hook.mjs post-tool --client claude"
           }
-        ]
+        ],
+        "matcher": "Edit|Write|MultiEdit|apply_patch"
       }
     ],
     "Stop": [
       {
-        "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/hooks/adw-hook.mjs stop"
+            "command": "node scripts/hooks/adw-hook.mjs stop --client claude"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/adw-hook.mjs session-start --client claude"
+          }
+        ],
+        "matcher": "startup|resume"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/adw-hook.mjs prompt-guard --client claude"
           }
         ]
       }
