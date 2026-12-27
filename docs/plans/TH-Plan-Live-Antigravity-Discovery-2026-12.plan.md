@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Live Antigravity Discovery
 ticket: https://app.notion.com/p/TH-Plan-Feature-Live-Antigravity-Discovery-4430b9c6786f81129985c572ffdf000e
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 2c785555-42f0-4465-abd0-90bf1c6eff14
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: c6e5c04a961d155ca8f0a1ee4ca0b4341e4624798c84b870b589d08c354af5f2
+pr: https://github.com/AaronPG095/TokenHUD/pull/27
 ---
 # Live Antigravity Discovery
 
