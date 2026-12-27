@@ -18,7 +18,7 @@
 - [x] Cross-client deterministic Session Handoff v0.1 (`Codex` + `Antigravity` on-demand State Packet, Fluent Studio `PrimaryButton`/`TextBox`/`ScrollBar`/`Label` polish) — `docs/plans/TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12.plan.md`
 
 #### Phase 2: Native Multi-Provider Discovery & Tree Parity
-- [ ] Live Antigravity catalog discovery (`brain/*/transcript.jsonl`, `.pbtxt` titles/archived, `.system_generated/subagents/` tree nesting, `input + cache_read + output` math) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
+- [x] Live Antigravity catalog discovery (`brain/*/transcript.jsonl`, `.pbtxt` titles/archived, `.system_generated/subagents/` tree nesting, `input + cache_read + output` math) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
 - [ ] Claude Code session handoff reader (`ISessionTranscriptReader`) — `docs/plans/TH-Plan-Claude-Code-Handoff-Reader-2026-12.plan.md`
 
 ## Upcoming Milestones

@@ -154,7 +154,8 @@ public sealed record ThreadRecord(
     string? AgentNickname,
     string? AgentRole,
     string? ParentThreadId,
-    string? SpawnStatus)
+    string? SpawnStatus,
+    string Provider = "Codex")
 {
     public bool IsTopLevel => string.IsNullOrEmpty(ParentThreadId);
     public bool IsSubagent => !IsTopLevel;
