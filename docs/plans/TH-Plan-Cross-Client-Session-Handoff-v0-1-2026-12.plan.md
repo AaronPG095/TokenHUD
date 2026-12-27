@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Cross Client Session Handoff v0.1
 ticket: https://app.notion.com/p/TH-Plan-Feature-Cross-Client-Session-Handoff-v0-1-4430b9c6786f810bac69e58c4a697cd0
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: a9dfe42e-354b-47a5-a1e0-f91b0a5848f5
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 2d90655241315a4f2d184528ea41e7acd2ce6edf8d73ff3f0162155302cad051
+pr: https://github.com/AaronPG095/TokenHUD/pull/26
 ---
 # Cross Client Session Handoff v0.1
 
