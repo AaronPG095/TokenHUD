@@ -1,7 +1,7 @@
 ---
 title: Plan - Docs: Create v1.1 Product Roadmap
 ticket: https://app.notion.com/p/TH-Plan-Docs-Create-v1-1-Product-Roadmap-4430b9c6786f8110a82af59b2a2f7f8f
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 993a7c5a-c364-4feb-a3da-9b8e5f42ad80
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 92b28087fa0ba5141f3cecad29fdad8eee6824f30d485b84f8fcfa21f31fee8d
+pr: https://github.com/AaronPG095/TokenHUD/pull/25
 ---
 # Create v1.1 Product Roadmap
 
