@@ -19,6 +19,10 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("classifies and expires independent quota windows", QuotaTests.RunAsync),
     ("retains current quotas across partial observations", SnapshotTests.RetainsIndependentQuotaWindowsAsync),
     ("distinguishes missing context from measured zero", ContextReadingTests.RunAsync),
+    ("generates a lean Markdown State Packet from a Codex rollout", HandoffTests.GeneratesLeanStatePacketFromCodexRolloutAsync),
+    ("enforces the handoff max token budget", HandoffTests.EnforcesMaxTokenBudgetAsync),
+    ("handles missing, empty, and malformed rollouts safely", HandoffTests.HandlesMissingEmptyAndMalformedRolloutsAsync),
+    ("preserves the passive metadata-only privacy boundary", HandoffTests.PreservesPassivePrivacyBoundaryAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
     ("builds a live privacy-safe HUD snapshot", BuildLiveSnapshotAsync),
 };
