@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Claude Code Handoff Reader
 ticket: https://app.notion.com/p/TH-Plan-Feature-Claude-Code-Handoff-Reader-4430b9c6786f81ad8d37f1a36e3db25f
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 87815fcd-fdd9-4114-bb57-525ffedc13c5
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: d8e3ef54051ed1260e157e8c630552f9bd98a19ef8ff8a51b01231379c19b803
+pr: https://github.com/AaronPG095/TokenHUD/pull/28
 ---
 # Claude Code Handoff Reader
 
