@@ -17,6 +17,7 @@ internal sealed class HudMonitor : IAsyncDisposable
     private readonly RollingDiagnostics _diagnostics;
     private readonly Func<MonitorOptions> _options;
     private readonly CodexPaths _paths;
+    private readonly AntigravityPaths? _antigravityPaths;
     private readonly CancellationTokenSource _cancellation = new();
     private readonly SemaphoreSlim _wake = new(0, 1);
     private readonly List<FileSystemWatcher> _watchers = [];
@@ -30,12 +31,14 @@ internal sealed class HudMonitor : IAsyncDisposable
         SnapshotBuilder builder,
         RollingDiagnostics diagnostics,
         Func<MonitorOptions> options,
-        CodexPaths paths)
+        CodexPaths paths,
+        AntigravityPaths? antigravityPaths = null)
     {
         _builder = builder;
         _diagnostics = diagnostics;
         _options = options;
         _paths = paths;
+        _antigravityPaths = antigravityPaths;
     }
 
     public event EventHandler<(MonitorOptions Options, HudSnapshot Snapshot)>? SnapshotChanged;
@@ -47,6 +50,12 @@ internal sealed class HudMonitor : IAsyncDisposable
         CreateWatcher(_paths.Sessions, "*.jsonl", includeSubdirectories: true);
         CreateWatcher(_paths.ArchivedSessions, "*.jsonl", includeSubdirectories: true);
         CreateWatcher(_paths.Home, "state_*.sqlite*", includeSubdirectories: false);
+        if (_antigravityPaths is not null)
+        {
+            CreateWatcher(_antigravityPaths.Brain, "transcript.jsonl", includeSubdirectories: true);
+            CreateWatcher(_antigravityPaths.Annotations, "*.pbtxt", includeSubdirectories: false);
+        }
+
         _loop = RunAsync(_cancellation.Token);
     }
 

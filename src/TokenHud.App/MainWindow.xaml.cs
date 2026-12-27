@@ -40,10 +40,12 @@ public partial class MainWindow : Window
     private readonly System.Windows.Forms.ToolStripMenuItem _startupMenu;
     private readonly WindowsNotificationService? _notifications;
     private readonly CodexRolloutTranscriptReader _transcriptReader = new();
+    private readonly AntigravityTranscriptReader _antigravityTranscriptReader = new();
     private readonly DeterministicHandoffGenerator _handoffGenerator = new();
     private HudSnapshot? _snapshot;
     private string? _selectedThreadId;
     private string? _lastHandoffThreadId;
+    private string? _providerFilter;
     private string _searchText = string.Empty;
     private bool _updatingUi;
     private bool _applyingViewMode;
@@ -112,6 +114,7 @@ public partial class MainWindow : Window
         _settings.AlertStates.Clear();
         NormalizeGeometrySettings();
         ApplySettingsToControls();
+        UpdateProviderFilterButtons();
         ApplyViewMode();
         RestorePosition();
 
@@ -154,8 +157,9 @@ public partial class MainWindow : Window
         {
             _notifications = new WindowsNotificationService(() => Dispatcher.Invoke(ShowFromTray), diagnostics);
             var paths = new CodexPaths();
-            var builder = new SnapshotBuilder(new CodexCatalog(paths), new UsageCache(new RolloutReader()));
-            _monitor = new HudMonitor(builder, diagnostics, GetMonitorOptions, paths);
+            var agyPaths = new AntigravityPaths();
+            var builder = new SnapshotBuilder(new CodexCatalog(paths), new UsageCache(new RolloutReader()), new AntigravityCatalog(agyPaths));
+            _monitor = new HudMonitor(builder, diagnostics, GetMonitorOptions, paths, agyPaths);
             _monitor.SnapshotChanged += Monitor_SnapshotChanged;
             _monitor.Start();
             _freshnessTimer.Start();
@@ -265,7 +269,7 @@ public partial class MainWindow : Window
             if (tracked is null)
             {
                 TrackedTitle.Text = GetMonitorOptions().TrackedThreadId is null
-                    ? "No local Codex chats found"
+                    ? "No local Codex or Antigravity chats found"
                     : "Selected chat detail unavailable";
                 UpdateContextMeter(null);
                 OriginStatusLabel.Text = "Context origin unavailable";
@@ -279,7 +283,7 @@ public partial class MainWindow : Window
                 UpdateContextMeter(tracked.Analysis, tracked.Budget);
                 OriginStatusLabel.Text = tracked.Analysis.Zone == BudgetZone.Unavailable
                     ? "Context measurement unavailable"
-                    : "Experimental Codex adapter · Context origin unavailable";
+                    : $"Experimental {tracked.Root.Provider} adapter · Context origin unavailable";
 
                 UpdateBreakdown(tracked);
                 UpdateThreadGrid(tracked);
@@ -362,7 +366,7 @@ public partial class MainWindow : Window
             : stale ? (paused ? "Monitoring paused · Data stale" : "Data stale")
             : paused ? "Monitoring paused"
             : snapshot?.SourceStatus ?? "Waiting for a local refresh";
-        SourceHealthLabel.Text = $"Experimental Codex adapter · {status}";
+        SourceHealthLabel.Text = $"Experimental Codex & Antigravity adapters · {status}";
         RefreshLabel.Text = snapshot is null ? "—" : $"Updated {snapshot.RefreshedAt:HH:mm:ss}";
         HealthDot.Fill = FindBrush(stale || paused || refreshFailed ? "CautionBrush" : snapshot?.StateDatabaseAvailable switch
         {
@@ -506,13 +510,17 @@ public partial class MainWindow : Window
 
         ReconcileRows(ChatList, _chatItems, snapshot.SearchableChats
             .Where(chat => _settings.ShowArchived || !chat.Archived)
+            .Where(chat => _providerFilter is null || string.Equals(chat.Provider, _providerFilter, StringComparison.OrdinalIgnoreCase))
             .Select(chat =>
             {
                 usageById.TryGetValue(chat.Id, out var usage);
                 var zone = usage?.Analysis.Zone ?? BudgetZone.Unavailable;
+                var meta = chat.Archived
+                    ? $"{chat.Provider} · Archived"
+                    : $"{chat.Provider} · Updated {chat.UpdatedAt.LocalDateTime:g}";
                 var values = new ChatRowValues(
                     DisplayTitle(chat),
-                    chat.Archived ? "Archived" : $"Updated {chat.UpdatedAt.LocalDateTime:g}",
+                    meta,
                     FormatContext(usage?.Analysis),
                     usage is null ? "Not sampled" : ZoneName(zone),
                     FindBrush(ZoneBrushName(zone)),
@@ -850,6 +858,38 @@ public partial class MainWindow : Window
         ApplyViewMode();
         RefreshHistory(_snapshot?.Tracked);
         ScheduleSave();
+    }
+
+    private void FilterAllButton_Click(object sender, RoutedEventArgs e) => SetProviderFilter(null);
+    private void FilterAntigravityButton_Click(object sender, RoutedEventArgs e) => SetProviderFilter("Antigravity");
+    private void FilterCodexButton_Click(object sender, RoutedEventArgs e) => SetProviderFilter("Codex");
+
+    private void SetProviderFilter(string? provider)
+    {
+        if (string.Equals(_providerFilter, provider, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        _providerFilter = provider;
+        UpdateProviderFilterButtons();
+        if (_snapshot is not null)
+        {
+            UpdateChatList(_snapshot);
+        }
+    }
+
+    private void UpdateProviderFilterButtons()
+    {
+        StyleFilterButton(FilterAllButton, _providerFilter is null);
+        StyleFilterButton(FilterAntigravityButton, string.Equals(_providerFilter, "Antigravity", StringComparison.OrdinalIgnoreCase));
+        StyleFilterButton(FilterCodexButton, string.Equals(_providerFilter, "Codex", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static void StyleFilterButton(System.Windows.Controls.Button button, bool active)
+    {
+        button.BorderBrush = FindBrush(active ? "PrimaryBrush" : "DividerBrush");
+        button.Foreground = FindBrush(active ? "PrimaryBrush" : "MutedBrush");
     }
 
     private void TogglePrivacy()
@@ -1580,8 +1620,9 @@ public partial class MainWindow : Window
     private async Task<HandoffPacket> GenerateHandoffAsync(ChatUsage tracked)
     {
         var measuredLoad = tracked.Analysis.Zone != BudgetZone.Unavailable ? tracked.Analysis.Load : (long?)null;
+        var provider = string.IsNullOrWhiteSpace(tracked.Root.Provider) ? "Codex" : tracked.Root.Provider;
         var hint = new TranscriptMetadata(
-            "Codex",
+            provider,
             string.IsNullOrWhiteSpace(tracked.Root.Title) ? null : tracked.Root.Title,
             tracked.Root.Model,
             string.IsNullOrWhiteSpace(tracked.Root.Cwd) ? null : tracked.Root.Cwd,
@@ -1590,9 +1631,12 @@ public partial class MainWindow : Window
             tracked.LastObservedActivity);
 
         var path = tracked.Root.RolloutPath;
+        ISessionTranscriptReader reader = string.Equals(provider, "Antigravity", StringComparison.OrdinalIgnoreCase)
+            ? _antigravityTranscriptReader
+            : _transcriptReader;
         var packet = await Task.Run(async () =>
         {
-            var document = await _transcriptReader.ReadAsync(path, hint).ConfigureAwait(false);
+            var document = await reader.ReadAsync(path, hint).ConfigureAwait(false);
             return _handoffGenerator.Generate(document);
         });
 
@@ -1648,9 +1692,10 @@ public partial class MainWindow : Window
 
     private string DisplayTitle(ThreadRecord thread)
     {
+        var provider = string.IsNullOrWhiteSpace(thread.Provider) ? "Codex" : thread.Provider;
         if (_settings.PrivacyMode)
         {
-            return thread.IsSubagent ? "Subagent" : "Codex chat";
+            return thread.IsSubagent ? "Subagent" : $"{provider} chat";
         }
 
         if (!string.IsNullOrWhiteSpace(thread.Title))
@@ -1659,7 +1704,7 @@ public partial class MainWindow : Window
         }
 
         var project = string.IsNullOrWhiteSpace(thread.Cwd)
-            ? "Codex"
+            ? provider
             : Path.GetFileName(thread.Cwd.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
         var shortId = thread.Id.Length > 8 ? thread.Id[..8] : thread.Id;
         return $"{project} · {shortId}";

@@ -23,6 +23,10 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("enforces the handoff max token budget", HandoffTests.EnforcesMaxTokenBudgetAsync),
     ("handles missing, empty, and malformed rollouts safely", HandoffTests.HandlesMissingEmptyAndMalformedRolloutsAsync),
     ("preserves the passive metadata-only privacy boundary", HandoffTests.PreservesPassivePrivacyBoundaryAsync),
+    ("discovers Antigravity catalog and annotation titles", AntigravityTests.DiscoversAntigravityCatalogAndTitlesAsync),
+    ("reads Antigravity usage metadata without message content", AntigravityTests.ReadsAntigravityUsageMetadataOnlyAsync),
+    ("generates a lean Markdown State Packet from an Antigravity transcript", AntigravityTests.GeneratesHandoffFromAntigravityTranscriptAsync),
+    ("merges Codex and Antigravity chats in a unified snapshot", AntigravityTests.MergesCodexAndAntigravityInSnapshotAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
     ("builds a live privacy-safe HUD snapshot", BuildLiveSnapshotAsync),
 };

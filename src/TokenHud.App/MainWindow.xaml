@@ -145,7 +145,15 @@
 
                 <DockPanel Margin="0,0,0,8" LastChildFill="False">
                     <Button x:Name="BrowserToggleButton" Content="Browse chats" Style="{StaticResource QuietButton}"
-                            Visibility="Collapsed" Click="BrowserToggleButton_Click" />
+                            Visibility="Collapsed" Margin="0,0,6,0" Click="BrowserToggleButton_Click" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="FilterAllButton" Content="All" Style="{StaticResource QuietButton}"
+                                Padding="10,4" Margin="0,0,4,0" Click="FilterAllButton_Click" />
+                        <Button x:Name="FilterAntigravityButton" Content="Antigravity" Style="{StaticResource QuietButton}"
+                                Padding="10,4" Margin="0,0,4,0" Click="FilterAntigravityButton_Click" />
+                        <Button x:Name="FilterCodexButton" Content="Codex" Style="{StaticResource QuietButton}"
+                                Padding="10,4" Click="FilterCodexButton_Click" />
+                    </StackPanel>
                     <Button x:Name="SettingsButton" DockPanel.Dock="Right" Content="_Settings" Style="{StaticResource QuietButton}"
                             Click="SettingsButton_Click" />
                 </DockPanel>

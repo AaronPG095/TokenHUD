@@ -8,13 +8,21 @@ public sealed class UsageCache
 
     private readonly ConcurrentDictionary<string, Entry> _entries = new(StringComparer.OrdinalIgnoreCase);
     private readonly RolloutReader _reader;
+    private readonly AntigravityUsageReader _antigravityReader;
 
-    public UsageCache(RolloutReader reader)
+    public UsageCache(RolloutReader reader, AntigravityUsageReader? antigravityReader = null)
     {
         _reader = reader;
+        _antigravityReader = antigravityReader ?? new AntigravityUsageReader();
     }
 
-    public async Task<IReadOnlyList<UsageSnapshot>> GetAsync(string path, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<UsageSnapshot>> GetAsync(string path, CancellationToken cancellationToken = default) =>
+        GetAsync(path, "Codex", cancellationToken);
+
+    public async Task<IReadOnlyList<UsageSnapshot>> GetAsync(
+        string path,
+        string provider,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
         {
@@ -29,7 +37,9 @@ public sealed class UsageCache
             return cached.History;
         }
 
-        var history = await _reader.ReadRecentUsageAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false);
+        var history = string.Equals(provider, "Antigravity", StringComparison.OrdinalIgnoreCase)
+            ? await _antigravityReader.ReadRecentUsageAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false)
+            : await _reader.ReadRecentUsageAsync(path, cancellationToken: cancellationToken).ConfigureAwait(false);
         _entries[path] = new Entry(info.Length, info.LastWriteTimeUtc, history);
         return history;
     }

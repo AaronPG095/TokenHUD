@@ -3,11 +3,13 @@ namespace TokenHud.Core;
 public sealed class SnapshotBuilder
 {
     private readonly CodexCatalog _catalog;
+    private readonly AntigravityCatalog? _antigravityCatalog;
     private readonly UsageCache _usage;
 
-    public SnapshotBuilder(CodexCatalog catalog, UsageCache usage)
+    public SnapshotBuilder(CodexCatalog catalog, UsageCache usage, AntigravityCatalog? antigravityCatalog = null)
     {
         _catalog = catalog;
+        _antigravityCatalog = antigravityCatalog;
         _usage = usage;
     }
 
@@ -20,7 +22,23 @@ public sealed class SnapshotBuilder
         ContextBudgetProfiles? profiles = null)
     {
         profiles ??= new ContextBudgetProfiles();
-        var catalog = await _catalog.LoadAsync(cancellationToken).ConfigureAwait(false);
+        var codexTask = _catalog.LoadAsync(cancellationToken);
+        var agyTask = _antigravityCatalog?.LoadAsync(cancellationToken);
+        var codexCatalog = await codexTask.ConfigureAwait(false);
+        var agyCatalog = agyTask is not null ? await agyTask.ConfigureAwait(false) : null;
+
+        var mergedThreads = agyCatalog is null
+            ? codexCatalog.Threads
+            : codexCatalog.Threads
+                .Concat(agyCatalog.Threads)
+                .DistinctBy(item => item.Id, StringComparer.Ordinal)
+                .ToArray();
+        var databaseAvailable = codexCatalog.DatabaseAvailable || (agyCatalog?.DatabaseAvailable ?? false);
+        var status = agyCatalog is not null && agyCatalog.Threads.Count > 0
+            ? $"{codexCatalog.Status} · {agyCatalog.Status}"
+            : codexCatalog.Status;
+
+        var catalog = new CatalogResult(mergedThreads, databaseAvailable, status);
         var byId = catalog.Threads.ToDictionary(item => item.Id, StringComparer.Ordinal);
         var children = catalog.Threads
             .Where(item => item.ParentThreadId is not null)
@@ -61,7 +79,8 @@ public sealed class SnapshotBuilder
             .Where(item => string.IsNullOrWhiteSpace(normalizedSearch) ||
                 item.Title.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase) ||
                 item.Id.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase) ||
-                item.Cwd.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase))
+                item.Cwd.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase) ||
+                item.Provider.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase))
             .Take(200)
             .ToArray();
 
@@ -91,7 +110,7 @@ public sealed class SnapshotBuilder
         var flattened = Flatten(root, children);
         var histories = await Task.WhenAll(flattened.Select(async item =>
             (item.Thread, item.Depth, History: item.Depth == 0 || item.Thread.IsActivelyRunning(observedAt)
-                ? await _usage.GetAsync(item.Thread.RolloutPath, cancellationToken).ConfigureAwait(false)
+                ? await _usage.GetAsync(item.Thread.RolloutPath, item.Thread.Provider, cancellationToken).ConfigureAwait(false)
                 : (IReadOnlyList<UsageSnapshot>)[]))).ConfigureAwait(false);
 
         var breakdown = histories.Select(item =>

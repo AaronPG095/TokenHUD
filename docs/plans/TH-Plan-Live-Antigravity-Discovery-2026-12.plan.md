@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Live Antigravity Discovery
 ticket: https://app.notion.com/p/TH-Plan-Feature-Live-Antigravity-Discovery-4430b9c6786f81129985c572ffdf000e
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Live-Antigravity-Discovery-2026-12
 agent: Codex
+branch: codex/live-antigravity-discovery
+worktree: TokenHUD
 ---
 # Live Antigravity Discovery
 
@@ -30,18 +32,18 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `AntigravityCatalog.LoadAsync` scans `%USERPROFILE%\.gemini\antigravity` THE SYSTEM SHALL discover `brain/<guid>/.system_generated/logs/transcript.jsonl`, parse clean `title` and `archived:true` from single-line `annotations/<guid>.pbtxt`, and link `.system_generated/subagents/<child-guid>.json` via `ParentThreadId`/`AgentRole`.
-- [ ] AC2: WHEN `AntigravityUsageReader.ReadRecentUsageAsync` reads `PLANNER_RESPONSE` entries passively THE SYSTEM SHALL ignore message content and compute `InputTokens = input_tokens + cache_read_tokens`, `CachedInputTokens = cache_read_tokens`, `NewInputTokens = input_tokens`, and `TotalTokens = input_tokens + cache_read_tokens + output_tokens`.
-- [ ] AC3: WHEN `UsageCache`, `SnapshotBuilder`, and `HudMonitor` run THE SYSTEM SHALL merge Codex and Antigravity chats by recency, watch Antigravity brain/annotations live, and preserve all existing `ContextBudgetProfiles` / `MetricsHistory` / `ProviderTelemetry` behavior.
-- [ ] AC4: WHEN a user uses Expanded View THE SYSTEM SHALL dispatch `AntigravityTranscriptReader` for Antigravity handoffs, label provider provenance (`Antigravity` / `Codex`), and filter chats via `All`, `Antigravity`, and `Codex` buttons.
-- [ ] AC5: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `AntigravityTests.cs` checks.
+- [x] AC1: WHEN `AntigravityCatalog.LoadAsync` scans `%USERPROFILE%\.gemini\antigravity` THE SYSTEM SHALL discover `brain/<guid>/.system_generated/logs/transcript.jsonl`, parse clean `title` and `archived:true` from single-line `annotations/<guid>.pbtxt`, and link `.system_generated/subagents/<child-guid>.json` via `ParentThreadId`/`AgentRole`. verified(test): AntigravityTests.DiscoversAntigravityCatalogAndTitlesAsync verified .pbtxt titles, archived:true, and subagent parent linking.
+- [x] AC2: WHEN `AntigravityUsageReader.ReadRecentUsageAsync` reads `PLANNER_RESPONSE` entries passively THE SYSTEM SHALL ignore message content and compute `InputTokens = input_tokens + cache_read_tokens`, `CachedInputTokens = cache_read_tokens`, `NewInputTokens = input_tokens`, and `TotalTokens = input_tokens + cache_read_tokens + output_tokens`. verified(test): AntigravityTests.ReadsAntigravityUsageMetadataOnlyAsync verified input+cache_read+output math with no content reads.
+- [x] AC3: WHEN `UsageCache`, `SnapshotBuilder`, and `HudMonitor` run THE SYSTEM SHALL merge Codex and Antigravity chats by recency, watch Antigravity brain/annotations live, and preserve all existing `ContextBudgetProfiles` / `MetricsHistory` / `ProviderTelemetry` behavior. verified(test): AntigravityTests.MergesCodexAndAntigravityInSnapshotAsync passed; ContextBudgetProfiles and MetricsHistory preserved.
+- [x] AC4: WHEN a user uses Expanded View THE SYSTEM SHALL dispatch `AntigravityTranscriptReader` for Antigravity handoffs, label provider provenance (`Antigravity` / `Codex`), and filter chats via `All`, `Antigravity`, and `Codex` buttons. verified(inspect): MainWindow wires AntigravityTranscriptReader, provider labels, and All/Antigravity/Codex filter buttons.
+- [x] AC5: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `AntigravityTests.cs` checks. verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 27/27 checks.
 
 ## Steps
 
-- [ ] Port `AntigravityCatalog.cs`, `AntigravityUsageReader.cs`, and `AntigravityTests.cs` from `gemini/session-handoff-fluent-styling` (AC1, AC2, AC5)
-- [ ] Extend `ThreadRecord`, `UsageCache`, `SnapshotBuilder`, and `HudMonitor` for multi-provider discovery and live watching (AC3)
-- [ ] Wire `AntigravityCatalog`, `AntigravityTranscriptReader`, provider labels, and `All`/`Antigravity`/`Codex` filter buttons in `MainWindow.xaml` and `MainWindow.xaml.cs` (AC4)
-- [ ] Register `AntigravityTests` in `tests/TokenHud.SelfTest/Program.cs` and verify `dotnet build` + `TokenHud.SelfTest` pass (AC5)
+- [x] Port `AntigravityCatalog.cs`, `AntigravityUsageReader.cs`, and `AntigravityTests.cs` from `gemini/session-handoff-fluent-styling` (AC1, AC2, AC5) verified: Integrated AntigravityCatalog, AntigravityUsageReader, multi-provider monitoring, UI filters, and AntigravityTests; 27/27 passed.
+- [x] Extend `ThreadRecord`, `UsageCache`, `SnapshotBuilder`, and `HudMonitor` for multi-provider discovery and live watching (AC3) verified: Integrated AntigravityCatalog, AntigravityUsageReader, multi-provider monitoring, UI filters, and AntigravityTests; 27/27 passed.
+- [x] Wire `AntigravityCatalog`, `AntigravityTranscriptReader`, provider labels, and `All`/`Antigravity`/`Codex` filter buttons in `MainWindow.xaml` and `MainWindow.xaml.cs` (AC4) verified: Integrated AntigravityCatalog, AntigravityUsageReader, multi-provider monitoring, UI filters, and AntigravityTests; 27/27 passed.
+- [x] Register `AntigravityTests` in `tests/TokenHud.SelfTest/Program.cs` and verify `dotnet build` + `TokenHud.SelfTest` pass (AC5) verified: Integrated AntigravityCatalog, AntigravityUsageReader, multi-provider monitoring, UI filters, and AntigravityTests; 27/27 passed.
 
 ## Risks
 
