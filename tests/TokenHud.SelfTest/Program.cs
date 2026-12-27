@@ -27,6 +27,9 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("reads Antigravity usage metadata without message content", AntigravityTests.ReadsAntigravityUsageMetadataOnlyAsync),
     ("generates a lean Markdown State Packet from an Antigravity transcript", AntigravityTests.GeneratesHandoffFromAntigravityTranscriptAsync),
     ("merges Codex and Antigravity chats in a unified snapshot", AntigravityTests.MergesCodexAndAntigravityInSnapshotAsync),
+    ("generates a lean Markdown State Packet from a Claude Code transcript", ClaudeHandoffTests.GeneratesLeanStatePacketFromClaudeTranscriptAsync),
+    ("handles missing, empty, and malformed Claude Code transcripts safely", ClaudeHandoffTests.HandlesMissingEmptyAndMalformedClaudeLogsAsync),
+    ("enforces the Claude Code handoff max token budget", ClaudeHandoffTests.EnforcesClaudeHandoffMaxTokenBudgetAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
     ("builds a live privacy-safe HUD snapshot", BuildLiveSnapshotAsync),
 };

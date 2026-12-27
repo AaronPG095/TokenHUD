@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Claude Code Handoff Reader
 ticket: https://app.notion.com/p/TH-Plan-Feature-Claude-Code-Handoff-Reader-4430b9c6786f81ad8d37f1a36e3db25f
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Claude-Code-Handoff-Reader-2026-12
 agent: Codex
+branch: codex/claude-code-handoff-reader
+worktree: TokenHUD
 ---
 # Claude Code Handoff Reader
 
@@ -30,15 +32,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `ClaudeCodeTranscriptReader.ReadAsync` streams a Claude Code JSONL transcript THE SYSTEM SHALL extract `user`/`assistant` turns (skipping `thinking` blocks and `system`/`summary` entries), `tool_use`/`tool_result` paths and error tails via `TranscriptSanitizer`, `cwd`, `gitBranch`, `model`, and measured token usage (`input_tokens + cache_read_input_tokens + cache_creation_input_tokens + output_tokens`).
-- [ ] AC2: WHEN a Claude Code transcript is missing, empty, or contains malformed JSONL lines THE SYSTEM SHALL return warnings without throwing, and passive monitoring files SHALL remain untouched and 100% metadata-only.
-- [ ] AC3: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `ClaudeHandoffTests.cs` checks.
+- [x] AC1: WHEN `ClaudeCodeTranscriptReader.ReadAsync` streams a Claude Code JSONL transcript THE SYSTEM SHALL extract `user`/`assistant` turns (skipping `thinking` blocks and `system`/`summary` entries), `tool_use`/`tool_result` paths and error tails via `TranscriptSanitizer`, `cwd`, `gitBranch`, `model`, and measured token usage (`input_tokens + cache_read_input_tokens + cache_creation_input_tokens + output_tokens`). verified(test): ClaudeHandoffTests.GeneratesLeanStatePacketFromClaudeTranscriptAsync verified turns, thinking exclusion, tool_use/tool_result, ANSI strip, and 87,400 usage math.
+- [x] AC2: WHEN a Claude Code transcript is missing, empty, or contains malformed JSONL lines THE SYSTEM SHALL return warnings without throwing, and passive monitoring files SHALL remain untouched and 100% metadata-only. verified(test): ClaudeHandoffTests.HandlesMissingEmptyAndMalformedClaudeLogsAsync passed; passive monitoring untouched.
+- [x] AC3: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `ClaudeHandoffTests.cs` checks. verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 30/30 checks.
 
 ## Steps
 
-- [ ] Implement `src/TokenHud.Core/Handoff/ClaudeCodeTranscriptReader.cs` (AC1, AC2)
-- [ ] Add anonymized fixture tests in `tests/TokenHud.SelfTest/ClaudeHandoffTests.cs` and register them in `tests/TokenHud.SelfTest/Program.cs` (AC1, AC2, AC3)
-- [ ] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC3)
+- [x] Implement `src/TokenHud.Core/Handoff/ClaudeCodeTranscriptReader.cs` (AC1, AC2) verified: Implemented ClaudeCodeTranscriptReader and ClaudeHandoffTests; 0 warnings and 30/30 SelfTest passed.
+- [x] Add anonymized fixture tests in `tests/TokenHud.SelfTest/ClaudeHandoffTests.cs` and register them in `tests/TokenHud.SelfTest/Program.cs` (AC1, AC2, AC3) verified: Implemented ClaudeCodeTranscriptReader and ClaudeHandoffTests; 0 warnings and 30/30 SelfTest passed.
+- [x] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC3) verified: Implemented ClaudeCodeTranscriptReader and ClaudeHandoffTests; 0 warnings and 30/30 SelfTest passed.
 
 ## Risks
 
