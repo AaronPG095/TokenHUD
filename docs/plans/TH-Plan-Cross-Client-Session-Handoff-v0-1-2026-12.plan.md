@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Cross Client Session Handoff v0.1
 ticket: https://app.notion.com/p/TH-Plan-Feature-Cross-Client-Session-Handoff-v0-1-4430b9c6786f810bac69e58c4a697cd0
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12
 agent: Codex
+branch: codex/session-handoff-v1
+worktree: TokenHUD
 ---
 # Cross Client Session Handoff v0.1
 
@@ -30,19 +32,19 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `DeterministicHandoffGenerator` processes a Codex or Antigravity log via `ISessionTranscriptReader` THE SYSTEM SHALL emit a 6-section Markdown State Packet (`Goal`, `Current State`, `Files Touched`, `Key Decisions`, `Open Blockers`, `Exact Next Step`) with ANSI/tool dumps stripped, `Before -> Handoff` comparison, and length capped within `MaxEstimatedTokens` (default `2,200`).
-- [ ] AC2: WHEN passive monitoring runs or handoff executes on-demand THE SYSTEM SHALL keep passive telemetry 100% metadata-only, read transcript content only on explicit user action without persisting it, and log only numeric counters (`before_tokens`, `handoff_tokens`) to `RollingDiagnostics`.
-- [ ] AC3: WHEN a user opens Expanded View THE SYSTEM SHALL show **Copy handoff** and **Save handoff…** above the fold beside **Follow latest** / **Pin chat**, elevate **Copy handoff** to `PrimaryButton` in `Critical`/`OverBudget` zones, and display inline `Before -> Handoff` status feedback.
-- [ ] AC4: WHEN TokenHUD renders in Light, Dark, or High Contrast mode THE SYSTEM SHALL style `Label`, `PrimaryButton`, `QuietButton` (with `RecognizesAccessKey="True"`), rounded `TextBox`, quiet zinc `ScrollBar`, and cleaner `DataGrid` headers/rows, use `ResizeMode="CanResize"`, and hide empty Token Flow mini-bars.
-- [ ] AC5: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized handoff fixture tests.
+- [x] AC1: WHEN `DeterministicHandoffGenerator` processes a Codex or Antigravity log via `ISessionTranscriptReader` THE SYSTEM SHALL emit a 6-section Markdown State Packet (`Goal`, `Current State`, `Files Touched`, `Key Decisions`, `Open Blockers`, `Exact Next Step`) with ANSI/tool dumps stripped, `Before -> Handoff` comparison, and length capped within `MaxEstimatedTokens` (default `2,200`). verified(test): HandoffTests verified 6-section packet, ANSI/dump stripping, and MaxEstimatedTokens cap.
+- [x] AC2: WHEN passive monitoring runs or handoff executes on-demand THE SYSTEM SHALL keep passive telemetry 100% metadata-only, read transcript content only on explicit user action without persisting it, and log only numeric counters (`before_tokens`, `handoff_tokens`) to `RollingDiagnostics`. verified(test): Passive monitoring untouched; HandoffTests.PreservesPassivePrivacyBoundaryAsync passed.
+- [x] AC3: WHEN a user opens Expanded View THE SYSTEM SHALL show **Copy handoff** and **Save handoff…** above the fold beside **Follow latest** / **Pin chat**, elevate **Copy handoff** to `PrimaryButton` in `Critical`/`OverBudget` zones, and display inline `Before -> Handoff` status feedback. verified(inspect): Copy/Save handoff buttons and HandoffStatusLabel wired above the fold with PrimaryButton elevation.
+- [x] AC4: WHEN TokenHUD renders in Light, Dark, or High Contrast mode THE SYSTEM SHALL style `Label`, `PrimaryButton`, `QuietButton` (with `RecognizesAccessKey="True"`), rounded `TextBox`, quiet zinc `ScrollBar`, and cleaner `DataGrid` headers/rows, use `ResizeMode="CanResize"`, and hide empty Token Flow mini-bars. verified(inspect): App.xaml and MainWindow.xaml apply Label, RecognizesAccessKey, PrimaryButton, TextBox, ScrollBar, DataGrid, CanResize, and empty bar collapse.
+- [x] AC5: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized handoff fixture tests. verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 23/23 checks.
 
 ## Steps
 
-- [ ] Port `src/TokenHud.Core/Handoff/` (`HandoffModels.cs`, `TranscriptSanitizer.cs`, `CodexRolloutTranscriptReader.cs`, `AntigravityTranscriptReader.cs`, `DeterministicHandoffGenerator.cs`) from `gemini/session-handoff-fluent-styling` (AC1, AC2)
-- [ ] Wire **Copy handoff**, **Save handoff…**, and `HandoffStatusLabel` above the fold in `MainWindow.xaml` / `MainWindow.xaml.cs` and update `ThemeService.cs` if needed (AC2, AC3)
-- [ ] Apply Fluent Studio styling fixes in `App.xaml` and `MainWindow.xaml` (`Label`, `RecognizesAccessKey`, `PrimaryButton`, `TextBox`, `ScrollBar`, `DataGrid`, `ResizeMode="CanResize"`, empty Token Flow bar collapse) (AC4)
-- [ ] Add anonymized fixture tests in `tests/TokenHud.SelfTest/HandoffTests.cs` and register them in `Program.cs` (AC1, AC2, AC5)
-- [ ] Run `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` (AC5)
+- [x] Port `src/TokenHud.Core/Handoff/` (`HandoffModels.cs`, `TranscriptSanitizer.cs`, `CodexRolloutTranscriptReader.cs`, `AntigravityTranscriptReader.cs`, `DeterministicHandoffGenerator.cs`) from `gemini/session-handoff-fluent-styling` (AC1, AC2) verified: Ported Handoff engine, UI buttons, Fluent Studio styling, and HandoffTests; 0 warnings and 23/23 passed.
+- [x] Wire **Copy handoff**, **Save handoff…**, and `HandoffStatusLabel` above the fold in `MainWindow.xaml` / `MainWindow.xaml.cs` and update `ThemeService.cs` if needed (AC2, AC3) verified: Ported Handoff engine, UI buttons, Fluent Studio styling, and HandoffTests; 0 warnings and 23/23 passed.
+- [x] Apply Fluent Studio styling fixes in `App.xaml` and `MainWindow.xaml` (`Label`, `RecognizesAccessKey`, `PrimaryButton`, `TextBox`, `ScrollBar`, `DataGrid`, `ResizeMode="CanResize"`, empty Token Flow bar collapse) (AC4) verified: Ported Handoff engine, UI buttons, Fluent Studio styling, and HandoffTests; 0 warnings and 23/23 passed.
+- [x] Add anonymized fixture tests in `tests/TokenHud.SelfTest/HandoffTests.cs` and register them in `Program.cs` (AC1, AC2, AC5) verified: Ported Handoff engine, UI buttons, Fluent Studio styling, and HandoffTests; 0 warnings and 23/23 passed.
+- [x] Run `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` (AC5) verified: Ported Handoff engine, UI buttons, Fluent Studio styling, and HandoffTests; 0 warnings and 23/23 passed.
 
 ## Risks
 

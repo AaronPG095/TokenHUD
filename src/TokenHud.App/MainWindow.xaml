@@ -9,7 +9,7 @@
         Width="392" Height="390"
         MinWidth="360" MinHeight="360"
         WindowStyle="None"
-        ResizeMode="CanResizeWithGrip"
+        ResizeMode="CanResize"
         ShowInTaskbar="False"
         Background="{DynamicResource CanvasBrush}"
         FontFamily="{DynamicResource UiFont}"
@@ -229,11 +229,26 @@
                                                    ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
                                     </StackPanel>
                                     <WrapPanel>
+                                        <Button x:Name="CopyHandoffButton" Content="Copy handoff" Style="{StaticResource QuietButton}"
+                                                Margin="0,0,6,4" IsEnabled="False" Click="CopyHandoffButton_Click"
+                                                ToolTipService.ShowOnDisabled="True"
+                                                ToolTip="Select a local chat with a readable rollout file."
+                                                automation:AutomationProperties.Name="Copy handoff"
+                                                automation:AutomationProperties.HelpText="Copy a lean Markdown State Packet to the clipboard." />
+                                        <Button x:Name="SaveHandoffButton" Content="Save handoff…" Style="{StaticResource QuietButton}"
+                                                Margin="0,0,6,4" IsEnabled="False" Click="SaveHandoffButton_Click"
+                                                ToolTipService.ShowOnDisabled="True"
+                                                ToolTip="Select a local chat with a readable rollout file."
+                                                automation:AutomationProperties.Name="Save handoff"
+                                                automation:AutomationProperties.HelpText="Save a lean Markdown State Packet to a file." />
                                         <Button x:Name="FollowLatestButton" Content="Follow latest" Style="{StaticResource QuietButton}"
                                                 Click="FollowLatestButton_Click" Margin="0,0,6,4" />
                                         <Button x:Name="PinButton" Content="Pin chat" Style="{StaticResource QuietButton}"
                                                 Click="PinButton_Click" Margin="0,0,0,4" />
                                     </WrapPanel>
+                                    <TextBlock x:Name="HandoffStatusLabel" Text="" Style="{StaticResource MutedText}"
+                                               TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"
+                                               automation:AutomationProperties.LiveSetting="Polite" />
                                 </StackPanel>
 
                                 <TextBlock Text="Context Load" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0" />
@@ -268,7 +283,7 @@
                                             <TextBlock Text="INPUT" Style="{StaticResource MutedText}" FontSize="10.5" FontWeight="SemiBold" />
                                             <TextBlock x:Name="InputValue" Text="—" HorizontalAlignment="Right" FontSize="11.5" FontWeight="SemiBold" />
                                         </Grid>
-                                        <Grid Height="7" Margin="0,6,0,5" ClipToBounds="True">
+                                        <Grid x:Name="InputFlowBar" Height="7" Margin="0,6,0,5" ClipToBounds="True">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition x:Name="InputCachedColumn" Width="0" />
                                                 <ColumnDefinition x:Name="InputWriteColumn" Width="0*" />
@@ -296,7 +311,7 @@
                                             <TextBlock Text="OUTPUT" Style="{StaticResource MutedText}" FontSize="10.5" FontWeight="SemiBold" />
                                             <TextBlock x:Name="OutputValue" Text="—" HorizontalAlignment="Right" FontSize="11.5" FontWeight="SemiBold" />
                                         </Grid>
-                                        <Grid Height="7" Margin="0,6,0,5" ClipToBounds="True">
+                                        <Grid x:Name="OutputFlowBar" Height="7" Margin="0,6,0,5" ClipToBounds="True">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition x:Name="OutputReasoningColumn" Width="0" />
                                                 <ColumnDefinition x:Name="OutputVisibleColumn" Width="0" />
@@ -322,13 +337,21 @@
                                           automation:AutomationProperties.Name="Thread readings" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
                                           CanUserDeleteRows="False" CanUserResizeRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                                           BorderThickness="0" Background="Transparent" RowBackground="Transparent"
-                                          AlternatingRowBackground="{DynamicResource CanvasBrush}" HorizontalGridLinesBrush="{DynamicResource DividerBrush}"
+                                          HorizontalGridLinesBrush="{DynamicResource DividerBrush}"
                                           Foreground="{DynamicResource InkBrush}" FontSize="11.5" RowHeight="30" SelectionMode="Single" SelectionUnit="FullRow">
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="" Binding="{Binding Marker}" Width="22" />
                                         <DataGridTextColumn Header="Thread" Binding="{Binding Name}" Width="*" />
-                                        <DataGridTextColumn Header="Context Load" Binding="{Binding Context}" Width="90" />
-                                        <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="92" />
+                                        <DataGridTextColumn Header="Context Load" Binding="{Binding Context}" Width="92">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="TextAlignment" Value="Right" />
+                                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                                    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Zone" Binding="{Binding Zone}" Width="90" />
                                     </DataGrid.Columns>
                                 </DataGrid>
 
