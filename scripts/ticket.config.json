@@ -24,6 +24,7 @@
   "lifeAreaPageId": "31e0b9c6-786f-803b-ab1f-e92dd3e12580",
   "timeZone": "Europe/Berlin",
   "verify": {
+    "fast": "dotnet build TokenHud.slnx --no-restore -v q --nologo",
     "test": "dotnet run --project tests/TokenHud.SelfTest",
     "full": "dotnet build TokenHud.slnx && dotnet run --project tests/TokenHud.SelfTest"
   },
@@ -45,6 +46,14 @@
       "builder": "gemini-4-hydrogen-medium",
       "fixer": "gemini-4-hydrogen-medium",
       "reviewer": "gemini-4-neon-low"
+    },
+    "modelProfiles": {
+      "codex": {
+        "planner": "gpt-6.3-astra",
+        "builder": "gpt-6-luna",
+        "fixer": "gpt-6-luna",
+        "reviewer": "gpt-6.3-astra"
+      }
     }
   },
   "requireReview": true,

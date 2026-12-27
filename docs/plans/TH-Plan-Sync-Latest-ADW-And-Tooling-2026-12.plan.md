@@ -1,7 +1,7 @@
 ---
 title: Plan - Chore: Sync Latest ADW And Tooling
 ticket: https://app.notion.com/p/TH-Plan-Chore-Sync-Latest-ADW-And-Tooling-4430b9c6786f81b38a2efb5d4c0c4323
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: patch
 dependsOn: 
 devTicketKey: TH:TH-Plan-Sync-Latest-ADW-And-Tooling-2026-12
 agent: Codex
+branch: codex/sync-latest-adw-tooling
+worktree: TokenHUD
 ---
 # Sync Latest ADW And Tooling
 
@@ -31,15 +33,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN canonical universal ADW sync runs THE SYSTEM SHALL update `AGENTS.md`, `CLAUDE.md`, and `.github/workflows/*` with zero merge-conflict markers (`>>>>>>>`) and zero unmanaged drift.
-- [ ] AC2: WHEN `scripts/ticket.config.json` is inspected THE SYSTEM SHALL include `verify.fast` and `agentic.modelProfiles` matching current Codex profiles while preserving TokenHUD's `TH` prefix and Notion settings.
-- [ ] AC3: WHEN `adw doctor`, `dotnet build TokenHud.slnx`, and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL all exit 0 with passing invariants and tests.
+- [x] AC1: WHEN canonical universal ADW sync runs THE SYSTEM SHALL update `AGENTS.md`, `CLAUDE.md`, and `.github/workflows/*` with zero merge-conflict markers (`>>>>>>>`) and zero unmanaged drift. verified(inspect): Universal ADW sync ran cleanly, hooks installed, and conflict marker removed from AGENTS.md.
+- [x] AC2: WHEN `scripts/ticket.config.json` is inspected THE SYSTEM SHALL include `verify.fast` and `agentic.modelProfiles` matching current Codex profiles while preserving TokenHUD's `TH` prefix and Notion settings. verified(inspect): ticket.config.json includes verify.fast and agentic.modelProfiles.codex while preserving TH/Notion config.
+- [x] AC3: WHEN `adw doctor`, `dotnet build TokenHud.slnx`, and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL all exit 0 with passing invariants and tests. verified(cmd): adw doctor exited 0 with passing invariants; dotnet build and SelfTest passed 19/19 checks.
 
 ## Steps
 
-- [ ] Run canonical ADW universal sync and `adw hook install --agent-hooks` (AC1)
-- [ ] Use Codex (`gpt-6-luna`) to verify/clean `AGENTS.md`, `CLAUDE.md`, and update `scripts/ticket.config.json` with `verify.fast` and `agentic.modelProfiles` (AC1, AC2)
-- [ ] Run `adw doctor`, `dotnet build TokenHud.slnx`, and `dotnet run --project tests/TokenHud.SelfTest` (AC3)
+- [x] Run canonical ADW universal sync and `adw hook install --agent-hooks` (AC1) verified: Synced universal ADW bundle, hooks, AGENTS.md, and ticket.config.json
+- [x] Use Codex (`gpt-6-luna`) to verify/clean `AGENTS.md`, `CLAUDE.md`, and update `scripts/ticket.config.json` with `verify.fast` and `agentic.modelProfiles` (AC1, AC2) verified: Synced universal ADW bundle, hooks, AGENTS.md, and ticket.config.json
+- [x] Run `adw doctor`, `dotnet build TokenHud.slnx`, and `dotnet run --project tests/TokenHud.SelfTest` (AC3) verified: Synced universal ADW bundle, hooks, AGENTS.md, and ticket.config.json
 
 ## Risks
 
