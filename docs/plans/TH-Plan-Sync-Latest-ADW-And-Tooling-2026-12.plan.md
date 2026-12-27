@@ -1,7 +1,7 @@
 ---
 title: Plan - Chore: Sync Latest ADW And Tooling
 ticket: https://app.notion.com/p/TH-Plan-Chore-Sync-Latest-ADW-And-Tooling-4430b9c6786f81b38a2efb5d4c0c4323
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 659b0504-9558-4ad3-8359-967cf39ed9b1
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 87ce6fe787b8e8a30bd98cadf61a14f59922854d1818ab0b7e063e8301fe652c
+pr: https://github.com/AaronPG095/TokenHUD/pull/24
 ---
 # Sync Latest ADW And Tooling
 
