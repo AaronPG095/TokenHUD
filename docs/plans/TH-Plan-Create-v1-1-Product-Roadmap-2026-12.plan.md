@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Create-v1-1-Product-Roadmap-2026-12
 agent: Codex
 branch: codex/roadmap-v1-1
 worktree: TokenHUD
+reviewedBy: Gemini
+reviewVerdict: warn
+reviewSession: 993a7c5a-c364-4feb-a3da-9b8e5f42ad80
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: 92b28087fa0ba5141f3cecad29fdad8eee6824f30d485b84f8fcfa21f31fee8d
 ---
 # Create v1.1 Product Roadmap
 
@@ -55,3 +61,4 @@ Aaron requested `/adw-loop` using Codex to update tooling and continue from an u
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 09:59 UTC, Gemini (review: warn): All 5 canonical headings and v1.1.0 roadmap verified; minor omission of PRs #12/#21 in Recently Shipped noted as non-blocking. [reviewer: 993a7c5a-c364-4feb-a3da-9b8e5f42ad80]
