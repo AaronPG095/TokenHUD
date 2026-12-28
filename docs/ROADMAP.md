@@ -13,9 +13,8 @@
 - **Depends on:** v1.1.0
 - **Done when:** Users can opt in to local/LLM-refined handoffs and generate State Packets from a terminal command.
 
-- [x] Optional LLM Handoff Refiner (`HttpHandoffRefiner`, opt-in `HudSettings`, fake-HTTP tests) — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
 - [ ] Standalone `TokenHud.Cli` headless handoff generator — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
-- [ ] Optional LLM Handoff Refiner *(in progress)* — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
+- [x] Optional LLM Handoff Refiner — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
 
 ## Upcoming Milestones
 
