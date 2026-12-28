@@ -2,29 +2,33 @@
 
 ## Current Status
 
-- **Latest shipped:** v1.1.0 (Actionable Context & Session Handoff).
-- **Active milestone:** v1.2.0 (Optional LLM Handoff Refiner & CLI).
+- **Latest shipped:** v1.2.0 (Optional LLM Handoff Refiner & CLI).
+- **Active milestone:** v1.3.0 (Context Origin & Signed Release).
 
 ## Active Milestone
 
-### v1.2.0 — Optional LLM Handoff Refiner & CLI
-- **Status:** In Progress
-- **Goal:** Layer optional local/cheap-model summarization (`IHandoffRefiner` via `local-llm-router`) and a lightweight `TokenHud.Cli` binary over `TokenHud.Core.Handoff` without weakening the passive metadata-only boundary.
-- **Depends on:** v1.1.0
-- **Done when:** Users can opt in to local/LLM-refined handoffs and generate State Packets from a terminal command.
-
-- [x] Standalone `TokenHud.Cli` headless handoff generator — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
-- [x] Optional LLM Handoff Refiner — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
-
-## Upcoming Milestones
-
 ### v1.3.0 — Context Origin & Signed Release
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** Add broad estimated Instructions vs Working Context attribution, code signing, license/asset audit, and cross-platform contract readiness.
 - **Depends on:** v1.2.0
 - **Done when:** Release artifacts pass signature, privacy, accessibility, and smoke checks.
 
+- [ ] Release audit, optional code-signing hook, license inventory & cross-platform provider contracts — `docs/plans/TH-Plan-Release-Audit-And-Contracts-2026-12.plan.md`
+- [x] Context Origin Estimator — `docs/plans/TH-Plan-Context-Origin-Estimator-2026-12.plan.md`
+
+## Upcoming Milestones
+
+- None currently scheduled.
+
 ## Recently Shipped
+
+### v1.2.0 — Optional LLM Handoff Refiner & CLI
+- **Status:** Shipped
+- **Goal:** Layer optional local/cheap-model summarization (`IHandoffRefiner` via `local-llm-router`) and a lightweight `TokenHud.Cli` binary over `TokenHud.Core.Handoff` without weakening the passive metadata-only boundary.
+- **Depends on:** v1.1.0
+- **Done when:** Users can opt in to local/LLM-refined handoffs and generate State Packets from a terminal command.
+- [x] Standalone `TokenHud.Cli` headless handoff generator — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
+- [x] Optional LLM Handoff Refiner — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
 
 ### v1.1.0 — Actionable Context & Session Handoff
 - **Status:** Shipped

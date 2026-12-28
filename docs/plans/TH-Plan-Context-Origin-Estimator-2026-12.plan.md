@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Context Origin Estimator
 ticket: https://app.notion.com/p/TH-Plan-Feature-Context-Origin-Estimator-4440b9c6786f81dda5dfd84cb80a0335
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Context-Origin-Estimator-2026-12
 agent: Codex
+branch: codex/context-origin-estimate
+worktree: TokenHUD
 ---
 # Context Origin Estimator
 
@@ -30,17 +32,17 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `ContextOriginEstimator.Estimate` is called with a `ChatUsage` or `IReadOnlyList<UsageSnapshot>` and optional `cachedInstructionBaselineTokens` THE SYSTEM SHALL return a clearly labelled estimated `ContextOriginEstimate` (`InstructionsTokens`, `WorkingContextTokens`, `InstructionsPercent`, `WorkingPercent`, `Basis`, `IsEstimated: true`) whose components sum exactly to `ContextLoad`.
-- [ ] AC2: WHEN `ContextLoad` is unavailable or `<= 0` THE SYSTEM SHALL return `null` (never fabricate percentages or display misleading numbers).
-- [ ] AC3: WHEN `MainWindow` renders Expanded View for a tracked chat with measured context THE SYSTEM SHALL display the broad estimated split in `OriginStatusLabel` (clearly prefixed `Est.`) with zero prompt or rule names exposed.
-- [ ] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `ContextOriginTests.cs` checks.
+- [x] AC1: WHEN `ContextOriginEstimator.Estimate` is called with a `ChatUsage` or `IReadOnlyList<UsageSnapshot>` and optional `cachedInstructionBaselineTokens` THE SYSTEM SHALL return a clearly labelled estimated `ContextOriginEstimate` (`InstructionsTokens`, `WorkingContextTokens`, `InstructionsPercent`, `WorkingPercent`, `Basis`, `IsEstimated: true`) whose components sum exactly to `ContextLoad`. verified(test): ContextOriginTests.EstimatesInstructionsAndWorkingContextAsync verified IsEstimated, sum invariant, baseline, and clamping.
+- [x] AC2: WHEN `ContextLoad` is unavailable or `<= 0` THE SYSTEM SHALL return `null` (never fabricate percentages or display misleading numbers). verified(test): ContextOriginTests.ReturnsNullWhenContextUnavailableOrZeroAsync passed.
+- [x] AC3: WHEN `MainWindow` renders Expanded View for a tracked chat with measured context THE SYSTEM SHALL display the broad estimated split in `OriginStatusLabel` (clearly prefixed `Est.`) with zero prompt or rule names exposed. verified(inspect): MainWindow.xaml.cs displays Est. instructions/working split in OriginStatusLabel with no prompt or rule names.
+- [x] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `ContextOriginTests.cs` checks. verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 36/36 checks.
 
 ## Steps
 
-- [ ] Implement `ContextOriginEstimate` and `ContextOriginEstimator` in `src/TokenHud.Core/ContextOriginEstimator.cs` (AC1, AC2)
-- [ ] Surface the broad estimated split in `MainWindow.xaml.cs` `OriginStatusLabel` (AC3)
-- [ ] Add anonymized tests in `tests/TokenHud.SelfTest/ContextOriginTests.cs` and register them in `Program.cs` (AC1, AC2, AC4)
-- [ ] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4)
+- [x] Implement `ContextOriginEstimate` and `ContextOriginEstimator` in `src/TokenHud.Core/ContextOriginEstimator.cs` (AC1, AC2) verified: Implemented ContextOriginEstimator, OriginStatusLabel display, and ContextOriginTests; 0 warnings and 36/36 passed.
+- [x] Surface the broad estimated split in `MainWindow.xaml.cs` `OriginStatusLabel` (AC3) verified: Implemented ContextOriginEstimator, OriginStatusLabel display, and ContextOriginTests; 0 warnings and 36/36 passed.
+- [x] Add anonymized tests in `tests/TokenHud.SelfTest/ContextOriginTests.cs` and register them in `Program.cs` (AC1, AC2, AC4) verified: Implemented ContextOriginEstimator, OriginStatusLabel display, and ContextOriginTests; 0 warnings and 36/36 passed.
+- [x] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4) verified: Implemented ContextOriginEstimator, OriginStatusLabel display, and ContextOriginTests; 0 warnings and 36/36 passed.
 
 ## Risks
 
