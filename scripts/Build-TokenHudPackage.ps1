@@ -1,5 +1,9 @@
 [CmdletBinding()]
-param([string] $OutputDirectory = (Join-Path $PSScriptRoot '..\artifacts\windows-x64'))
+param(
+    [string] $OutputDirectory = (Join-Path $PSScriptRoot '..\artifacts\windows-x64'),
+    [string] $CertThumbprint = $env:TOKENHUD_SIGN_CERT,
+    [string] $TimestampUrl = 'http://timestamp.digicert.com'
+)
 
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Build the Windows package on Windows.' }
@@ -13,8 +17,25 @@ New-Item -ItemType Directory -Path $stage -Force | Out-Null
 try {
     dotnet publish $project --configuration Release --runtime win-x64 --self-contained true --output $publish -p:ContinuousIntegrationBuild=true
     if ($LASTEXITCODE -ne 0) { throw "TokenHUD publish failed with exit code $LASTEXITCODE." }
-    if (-not (Test-Path -LiteralPath (Join-Path $publish 'TokenHUD.exe') -PathType Leaf)) {
+    $exePath = Join-Path $publish 'TokenHUD.exe'
+    if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
         throw 'Publish did not produce TokenHUD.exe.'
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($CertThumbprint)) {
+        $signtool = Get-Command signtool.exe -ErrorAction SilentlyContinue
+        if (-not $signtool) {
+            throw 'Code signing requested (-CertThumbprint / TOKENHUD_SIGN_CERT) but signtool.exe was not found on PATH.'
+        }
+
+        & $signtool.Source sign /fd SHA256 /sha1 $CertThumbprint /tr $TimestampUrl /td SHA256 $exePath
+        if ($LASTEXITCODE -ne 0) {
+            throw "signtool.exe failed with exit code $LASTEXITCODE."
+        }
+        Write-Output "Signed: $exePath"
+    }
+    else {
+        Write-Output 'Unsigned build (pass -CertThumbprint or set TOKENHUD_SIGN_CERT to sign).'
     }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem

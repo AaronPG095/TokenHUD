@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Release Audit And Contracts
 ticket: https://app.notion.com/p/TH-Plan-Feature-Release-Audit-And-Contracts-4440b9c6786f81f3bfd4d26389e6bb4d
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: patch
 dependsOn: 
 devTicketKey: TH:TH-Plan-Release-Audit-And-Contracts-2026-12
 agent: Codex
+branch: codex/release-audit-contracts
+worktree: TokenHUD
 ---
 # Release Audit And Contracts
 
@@ -30,17 +32,17 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `scripts/Build-TokenHudPackage.ps1` runs without signing configuration THE SYSTEM SHALL continue building the unsigned package cleanly; WHEN `-CertThumbprint` (or `TOKENHUD_SIGN_CERT`) is supplied THE SYSTEM SHALL invoke `signtool.exe` on `TokenHUD.exe` before zipping and fail loudly if signing fails or `signtool.exe` is missing.
-- [ ] AC2: WHEN `docs/THIRD-PARTY-LICENSES.md` is inspected THE SYSTEM SHALL list every direct NuGet package across `src/` (`Microsoft.Data.Sqlite.Core`, `SQLitePCLRaw.provider.winsqlite3`, `CommunityToolkit.WinUI.Notifications`) and repository assets (`Assets/TokenHUD.ico`) with exact versions and licenses.
-- [ ] AC3: WHEN `docs/provider-contracts.md` is inspected THE SYSTEM SHALL document the provider-neutral `ThreadRecord`, `UsageSnapshot`, `ISessionTranscriptReader`, `IHandoffGenerator`, `IHandoffRefiner`, and `ContextOriginEstimate` contracts plus ADR 0001/0002 boundaries.
-- [ ] AC4: WHEN PowerShell syntax check runs on `scripts/Build-TokenHudPackage.ps1` and `dotnet run --project tests/TokenHud.SelfTest` runs THE SYSTEM SHALL both exit 0 cleanly.
+- [x] AC1: WHEN `scripts/Build-TokenHudPackage.ps1` runs without signing configuration THE SYSTEM SHALL continue building the unsigned package cleanly; WHEN `-CertThumbprint` (or `TOKENHUD_SIGN_CERT`) is supplied THE SYSTEM SHALL invoke `signtool.exe` on `TokenHUD.exe` before zipping and fail loudly if signing fails or `signtool.exe` is missing. verified(inspect): Build-TokenHudPackage.ps1 signs only when -CertThumbprint or TOKENHUD_SIGN_CERT is supplied and fails loudly if signtool is missing or fails.
+- [x] AC2: WHEN `docs/THIRD-PARTY-LICENSES.md` is inspected THE SYSTEM SHALL list every direct NuGet package across `src/` (`Microsoft.Data.Sqlite.Core`, `SQLitePCLRaw.provider.winsqlite3`, `CommunityToolkit.WinUI.Notifications`) and repository assets (`Assets/TokenHUD.ico`) with exact versions and licenses. verified(inspect): docs/THIRD-PARTY-LICENSES.md lists all 3 direct NuGet packages with exact csproj versions and licenses plus repo assets.
+- [x] AC3: WHEN `docs/provider-contracts.md` is inspected THE SYSTEM SHALL document the provider-neutral `ThreadRecord`, `UsageSnapshot`, `ISessionTranscriptReader`, `IHandoffGenerator`, `IHandoffRefiner`, and `ContextOriginEstimate` contracts plus ADR 0001/0002 boundaries. verified(inspect): docs/provider-contracts.md documents telemetry/handoff contracts, ADR 0001/0002 boundaries, and provider matrix.
+- [x] AC4: WHEN PowerShell syntax check runs on `scripts/Build-TokenHudPackage.ps1` and `dotnet run --project tests/TokenHud.SelfTest` runs THE SYSTEM SHALL both exit 0 cleanly. verified(cmd): PowerShell Parser reported PS_SYNTAX_OK; SelfTest passed 36/36 checks.
 
 ## Steps
 
-- [ ] Add optional `-CertThumbprint` / `TOKENHUD_SIGN_CERT` and `-TimestampUrl` signing hook to `scripts/Build-TokenHudPackage.ps1` (AC1)
-- [ ] Author `docs/THIRD-PARTY-LICENSES.md` covering all direct NuGet packages and assets (AC2)
-- [ ] Author `docs/provider-contracts.md` documenting provider-neutral contracts and privacy/capability boundaries (AC3)
-- [ ] Verify PowerShell syntax parse of `scripts/Build-TokenHudPackage.ps1` and run `dotnet run --project tests/TokenHud.SelfTest` (AC4)
+- [x] Add optional `-CertThumbprint` / `TOKENHUD_SIGN_CERT` and `-TimestampUrl` signing hook to `scripts/Build-TokenHudPackage.ps1` (AC1) verified: Added opt-in signtool hook, THIRD-PARTY-LICENSES.md, and provider-contracts.md; PS_SYNTAX_OK and 36/36 passed.
+- [x] Author `docs/THIRD-PARTY-LICENSES.md` covering all direct NuGet packages and assets (AC2) verified: Added opt-in signtool hook, THIRD-PARTY-LICENSES.md, and provider-contracts.md; PS_SYNTAX_OK and 36/36 passed.
+- [x] Author `docs/provider-contracts.md` documenting provider-neutral contracts and privacy/capability boundaries (AC3) verified: Added opt-in signtool hook, THIRD-PARTY-LICENSES.md, and provider-contracts.md; PS_SYNTAX_OK and 36/36 passed.
+- [x] Verify PowerShell syntax parse of `scripts/Build-TokenHudPackage.ps1` and run `dotnet run --project tests/TokenHud.SelfTest` (AC4) verified: Added opt-in signtool hook, THIRD-PARTY-LICENSES.md, and provider-contracts.md; PS_SYNTAX_OK and 36/36 passed.
 
 ## Risks
 
