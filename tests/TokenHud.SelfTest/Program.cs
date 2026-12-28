@@ -33,6 +33,7 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("refines handoff draft over HTTP and enforces budget", HandoffRefinerTests.RefinesDraftAndEnforcesBudgetAsync),
     ("fails closed when handoff refiner is disabled, invalid, or errors", HandoffRefinerTests.FailsClosedOnDisabledInvalidOrErrorAsync),
     ("preserves opt-in handoff refiner settings defaults", HandoffRefinerTests.PreservesOptInSettingsDefaultsAsync),
+    ("auto-detects Codex, Antigravity, and Claude Code transcripts", CliHandoffTests.AutoDetectsAllSupportedProvidersAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
     ("builds a live privacy-safe HUD snapshot", BuildLiveSnapshotAsync),
 };

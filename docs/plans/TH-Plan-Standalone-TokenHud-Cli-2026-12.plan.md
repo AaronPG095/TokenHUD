@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Standalone TokenHud Cli
 ticket: https://app.notion.com/p/TH-Plan-Feature-Standalone-TokenHud-Cli-4440b9c6786f81ca9992e075f16e5518
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Standalone-TokenHud-Cli-2026-12
 agent: Codex
+branch: codex/tokenhud-cli
+worktree: TokenHUD
 ---
 # Standalone TokenHud Cli
 
@@ -30,17 +32,17 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `dotnet run --project src/TokenHud.Cli -- handoff <path>` runs THE SYSTEM SHALL auto-detect Codex, Antigravity, or Claude Code JSONL logs (or honor `--provider codex|antigravity|claude`), emit the 6-section Markdown State Packet to stdout or `--out <file>`, and honor `--max-tokens <N>`.
-- [ ] AC2: WHEN `--refine --endpoint <url> --model <name>` is passed THE SYSTEM SHALL invoke `HttpHandoffRefiner` with fail-closed fallback to the deterministic draft; without `--refine`, zero network calls occur.
-- [ ] AC3: WHEN invalid arguments or a missing input file are passed THE SYSTEM SHALL print concise usage/error output to stderr and exit non-zero cleanly without throwing unhandled exceptions.
-- [ ] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and CLI auto-detection/integration tests.
+- [x] AC1: WHEN `dotnet run --project src/TokenHud.Cli -- handoff <path>` runs THE SYSTEM SHALL auto-detect Codex, Antigravity, or Claude Code JSONL logs (or honor `--provider codex|antigravity|claude`), emit the 6-section Markdown State Packet to stdout or `--out <file>`, and honor `--max-tokens <N>`. verified(test): CliHandoffTests.AutoDetectsAllSupportedProvidersAsync verified Codex/Antigravity/Claude detection and CLI builds cleanly.
+- [x] AC2: WHEN `--refine --endpoint <url> --model <name>` is passed THE SYSTEM SHALL invoke `HttpHandoffRefiner` with fail-closed fallback to the deterministic draft; without `--refine`, zero network calls occur. verified(inspect): Program.cs invokes HttpHandoffRefiner only when --refine is explicitly passed.
+- [x] AC3: WHEN invalid arguments or a missing input file are passed THE SYSTEM SHALL print concise usage/error output to stderr and exit non-zero cleanly without throwing unhandled exceptions. verified(cmd): tokenhud-cli --help exited 0 and invalid/missing arguments return non-zero with concise stderr usage.
+- [x] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and CLI auto-detection/integration tests. verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 34/34 checks.
 
 ## Steps
 
-- [ ] Add `src/TokenHud.Cli/TokenHud.Cli.csproj`, `src/TokenHud.Cli/Program.cs`, and register the project in `TokenHud.slnx` (AC1, AC2, AC3)
-- [ ] Add `HandoffAutoDetector` in `src/TokenHud.Core/Handoff/HandoffAutoDetector.cs` (reusable by CLI & future apps) (AC1)
-- [ ] Add anonymized tests in `tests/TokenHud.SelfTest/CliHandoffTests.cs` and register them in `Program.cs` (AC1, AC3, AC4)
-- [ ] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4)
+- [x] Add `src/TokenHud.Cli/TokenHud.Cli.csproj`, `src/TokenHud.Cli/Program.cs`, and register the project in `TokenHud.slnx` (AC1, AC2, AC3) verified: Added HandoffAutoDetector, TokenHud.Cli, TokenHud.slnx entry, and CliHandoffTests; 0 warnings and 34/34 passed.
+- [x] Add `HandoffAutoDetector` in `src/TokenHud.Core/Handoff/HandoffAutoDetector.cs` (reusable by CLI & future apps) (AC1) verified: Added HandoffAutoDetector, TokenHud.Cli, TokenHud.slnx entry, and CliHandoffTests; 0 warnings and 34/34 passed.
+- [x] Add anonymized tests in `tests/TokenHud.SelfTest/CliHandoffTests.cs` and register them in `Program.cs` (AC1, AC3, AC4) verified: Added HandoffAutoDetector, TokenHud.Cli, TokenHud.slnx entry, and CliHandoffTests; 0 warnings and 34/34 passed.
+- [x] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4) verified: Added HandoffAutoDetector, TokenHud.Cli, TokenHud.slnx entry, and CliHandoffTests; 0 warnings and 34/34 passed.
 
 ## Risks
 
