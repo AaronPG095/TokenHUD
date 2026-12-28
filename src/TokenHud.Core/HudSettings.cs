@@ -19,6 +19,9 @@ public sealed class HudSettings
     public bool MonitoringPaused { get; set; }
     public bool ShowArchived { get; set; }
     public bool StartWithWindows { get; set; } = true;
+    public bool HandoffRefinerEnabled { get; set; }
+    public string? HandoffRefinerEndpoint { get; set; }
+    public string? HandoffRefinerModel { get; set; }
     public Dictionary<string, int> AlertStates { get; set; } = new(StringComparer.Ordinal);
     public double? Left { get; set; }
     public double? Top { get; set; }

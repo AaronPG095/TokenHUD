@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Optional LLM Handoff Refiner
 ticket: https://app.notion.com/p/TH-Plan-Feature-Optional-LLM-Handoff-Refiner-4440b9c6786f817c91ccdc084ea7840a
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Optional-LLM-Handoff-Refiner-2026-12
 agent: Codex
+branch: codex/llm-handoff-refiner
+worktree: TokenHUD
 ---
 # Optional LLM Handoff Refiner
 
@@ -30,17 +32,17 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `HttpHandoffRefiner.RefineAsync` is invoked with a configured OpenAI-compatible endpoint THE SYSTEM SHALL POST the deterministic draft (never raw transcript dumps), parse the refined Markdown, enforce `options.MaxEstimatedTokens`, and recompute `EstimatedHandoffTokens` and `ReductionPercent`.
-- [ ] AC2: WHEN refinement is disabled, unconfigured, times out, returns non-2xx/invalid JSON/empty text, or uses a non-HTTP(S) scheme THE SYSTEM SHALL fail closed and return the deterministic `draft` with an explicit warning without throwing.
-- [ ] AC3: WHEN `HudSettings` loads/saves THE SYSTEM SHALL support opt-in `HandoffRefinerEnabled` (default `false`), `HandoffRefinerEndpoint`, and `HandoffRefinerModel` with full backward compatibility for existing `settings.json` files.
-- [ ] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `HandoffRefinerTests.cs` checks (using a fake `HttpMessageHandler`, zero live network calls).
+- [x] AC1: WHEN `HttpHandoffRefiner.RefineAsync` is invoked with a configured OpenAI-compatible endpoint THE SYSTEM SHALL POST the deterministic draft (never raw transcript dumps), parse the refined Markdown, enforce `options.MaxEstimatedTokens`, and recompute `EstimatedHandoffTokens` and `ReductionPercent`. verified(test): HandoffRefinerTests.RefinesDraftAndEnforcesBudgetAsync verified draft-only POST, budget cap, and recomputed stats.
+- [x] AC2: WHEN refinement is disabled, unconfigured, times out, returns non-2xx/invalid JSON/empty text, or uses a non-HTTP(S) scheme THE SYSTEM SHALL fail closed and return the deterministic `draft` with an explicit warning without throwing. verified(test): HandoffRefinerTests.FailsClosedOnDisabledInvalidOrErrorAsync verified fallback on disabled/non-HTTP/500/empty.
+- [x] AC3: WHEN `HudSettings` loads/saves THE SYSTEM SHALL support opt-in `HandoffRefinerEnabled` (default `false`), `HandoffRefinerEndpoint`, and `HandoffRefinerModel` with full backward compatibility for existing `settings.json` files. verified(test): HandoffRefinerTests.PreservesOptInSettingsDefaultsAsync verified opt-in defaults and backward compatibility.
+- [x] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `HandoffRefinerTests.cs` checks (using a fake `HttpMessageHandler`, zero live network calls). verified(cmd): dotnet build TokenHud.slnx exited 0 (0 warnings); SelfTest passed 33/33 checks.
 
 ## Steps
 
-- [ ] Implement `HandoffRefinerOptions` and `HttpHandoffRefiner` in `src/TokenHud.Core/Handoff/HttpHandoffRefiner.cs` (AC1, AC2)
-- [ ] Add opt-in refiner properties to `src/TokenHud.Core/HudSettings.cs` and wire opt-in refinement into `MainWindow.GenerateHandoffAsync` (AC2, AC3)
-- [ ] Add anonymized fake-handler unit tests in `tests/TokenHud.SelfTest/HandoffRefinerTests.cs` and register them in `tests/TokenHud.SelfTest/Program.cs` (AC1, AC2, AC4)
-- [ ] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4)
+- [x] Implement `HandoffRefinerOptions` and `HttpHandoffRefiner` in `src/TokenHud.Core/Handoff/HttpHandoffRefiner.cs` (AC1, AC2) verified: Implemented HttpHandoffRefiner, opt-in HudSettings, MainWindow dispatch, and HandoffRefinerTests; 33/33 passed.
+- [x] Add opt-in refiner properties to `src/TokenHud.Core/HudSettings.cs` and wire opt-in refinement into `MainWindow.GenerateHandoffAsync` (AC2, AC3) verified: Implemented HttpHandoffRefiner, opt-in HudSettings, MainWindow dispatch, and HandoffRefinerTests; 33/33 passed.
+- [x] Add anonymized fake-handler unit tests in `tests/TokenHud.SelfTest/HandoffRefinerTests.cs` and register them in `tests/TokenHud.SelfTest/Program.cs` (AC1, AC2, AC4) verified: Implemented HttpHandoffRefiner, opt-in HudSettings, MainWindow dispatch, and HandoffRefinerTests; 33/33 passed.
+- [x] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4) verified: Implemented HttpHandoffRefiner, opt-in HudSettings, MainWindow dispatch, and HandoffRefinerTests; 33/33 passed.
 
 ## Risks
 
