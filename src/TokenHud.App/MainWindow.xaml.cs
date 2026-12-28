@@ -39,6 +39,7 @@ public partial class MainWindow : Window
     private readonly System.Windows.Forms.ToolStripMenuItem _pauseMenu;
     private readonly System.Windows.Forms.ToolStripMenuItem _startupMenu;
     private readonly WindowsNotificationService? _notifications;
+    private static readonly System.Net.Http.HttpClient SharedRefinerHttpClient = new();
     private readonly CodexRolloutTranscriptReader _transcriptReader = new();
     private readonly AntigravityTranscriptReader _antigravityTranscriptReader = new();
     private readonly DeterministicHandoffGenerator _handoffGenerator = new();
@@ -1649,7 +1650,7 @@ public partial class MainWindow : Window
                 return draft;
             }
 
-            var refiner = new HttpHandoffRefiner(refinerOptions);
+            var refiner = new HttpHandoffRefiner(refinerOptions, SharedRefinerHttpClient);
             return await refiner.RefineAsync(draft, document, handoffOptions).ConfigureAwait(false);
         });
 

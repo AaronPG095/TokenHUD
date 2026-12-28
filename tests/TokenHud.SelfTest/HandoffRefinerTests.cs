@@ -79,6 +79,23 @@ internal static class HandoffRefinerTests
             .RefineAsync(draft, doc, opts);
         Require(emptyResp.Markdown == draft.Markdown, "Empty response should fall back to draft.");
         Require(emptyResp.Warnings.Any(w => w.Contains("empty", StringComparison.OrdinalIgnoreCase)), "Empty warning missing.");
+
+        // Invalid JSON -> fails closed with warning.
+        using var badJsonClient = new HttpClient(new StubHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("{not-json", Encoding.UTF8, "application/json"),
+        }));
+        var badJsonResp = await new HttpHandoffRefiner(new HandoffRefinerOptions(true, "http://127.0.0.1:4141/v1/chat/completions", "m"), badJsonClient)
+            .RefineAsync(draft, doc, opts);
+        Require(badJsonResp.Markdown == draft.Markdown, "Invalid JSON should fall back to draft.");
+        Require(badJsonResp.Warnings.Any(w => w.Contains("unavailable", StringComparison.OrdinalIgnoreCase)), "Invalid JSON warning missing.");
+
+        // Timeout -> fails closed with warning.
+        using var timeoutClient = new HttpClient(new StubHttpMessageHandler(_ => throw new TaskCanceledException("Simulated timeout")));
+        var timeoutResp = await new HttpHandoffRefiner(new HandoffRefinerOptions(true, "http://127.0.0.1:4141/v1/chat/completions", "m"), timeoutClient)
+            .RefineAsync(draft, doc, opts);
+        Require(timeoutResp.Markdown == draft.Markdown, "Timeout should fall back to draft.");
+        Require(timeoutResp.Warnings.Any(w => w.Contains("timed out", StringComparison.OrdinalIgnoreCase)), "Timeout warning missing.");
     }
 
     public static async Task PreservesOptInSettingsDefaultsAsync()

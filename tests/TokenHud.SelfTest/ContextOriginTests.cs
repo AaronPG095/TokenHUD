@@ -25,6 +25,15 @@ internal static class ContextOriginTests
         Require(clampedBaseline is not null && clampedBaseline.InstructionsTokens == 10_000 && clampedBaseline.WorkingContextTokens == 0,
             "Baseline exceeding load must clamp cleanly to load.");
 
+        var smallBreakdown = new TokenBreakdown(4_000, 3_500, 0, 200, 0, 4_200)
+        {
+            ReportedFields = TokenFields.Input | TokenFields.CachedInput | TokenFields.Output | TokenFields.Total,
+        };
+        var smallEst = ContextOriginEstimator.Estimate(4_000, smallBreakdown);
+        Require(smallEst is not null && smallEst.InstructionsTokens <= 1_800 &&
+                smallEst.InstructionsTokens + smallEst.WorkingContextTokens == 4_000,
+            $"Small load cached-prefix estimate must respect 45% cap (<=1800), got {smallEst?.InstructionsTokens}.");
+
         return Task.CompletedTask;
     }
 

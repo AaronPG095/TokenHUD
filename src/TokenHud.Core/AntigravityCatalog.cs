@@ -196,11 +196,15 @@ public sealed partial class AntigravityCatalog
         return await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
     }
 
+    [GeneratedRegex(@"\\([""\\n])", RegexOptions.Compiled)]
+    private static partial Regex PbtxtUnescapeRegex();
+
     private static string UnescapePbtxtString(string raw) =>
-        raw.Replace("\\\"", "\"", StringComparison.Ordinal)
-            .Replace("\\\\", "\\", StringComparison.Ordinal)
-            .Replace("\\n", " ", StringComparison.Ordinal)
-            .Trim();
+        PbtxtUnescapeRegex().Replace(raw, static match => match.Groups[1].Value switch
+        {
+            "n" => " ",
+            _ => match.Groups[1].Value,
+        }).Trim();
 
     private static string? TryGetString(JsonElement element, string name) =>
         element.TryGetProperty(name, out var prop) && prop.ValueKind == JsonValueKind.String

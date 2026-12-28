@@ -17,7 +17,7 @@
 - [x] Fix `ticket.config.json` Codex profile schema, `ticket-done.yml` reusable workflow, and `adw-hook.mjs` universal-mode `handleStop` fallback — `docs/plans/TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12.plan.md`
 
 #### Phase 2: Core Correctness & Modularization (`P2`)
-- [ ] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
+- [x] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
 - [ ] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
 
 ## Upcoming Milestones
