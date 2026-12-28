@@ -1,7 +1,7 @@
 ---
 title: Plan - Chore: Stabilize ADW Tooling And CI
 ticket: https://app.notion.com/p/TH-Plan-Chore-Stabilize-ADW-Tooling-And-CI-4440b9c6786f8131abdbcba7e040be07
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: patch
 dependsOn: 
 devTicketKey: TH:TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12
 agent: Codex
+branch: codex/v1-4-stabilize-tooling-ci
+worktree: TokenHUD
 ---
 # Stabilize ADW Tooling And CI
 
@@ -30,18 +32,18 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `adw route --client codex --role reviewer` runs THE SYSTEM SHALL exit 0 resolving `gpt-6.3-astra` with zero profile conflict errors.
-- [ ] AC2: WHEN `.github/workflows/ticket-done.yml` is inspected THE SYSTEM SHALL call `AaronPG095/AI-Dev-Workflow/.github/workflows/reusable-ticket-done.yml@main` passing `pr-number` and `NOTION_TOKEN` secret.
-- [ ] AC3: WHEN `node --check scripts/hooks/adw-hook.mjs` runs THE SYSTEM SHALL pass cleanly, and `handleStop` SHALL invoke global `adw check` when neither local nor sibling `ticket.mjs` exists.
-- [ ] AC4: WHEN `adw roadmap lint --strict` and `adw doctor` run THE SYSTEM SHALL both exit 0 with `v1.4.0` seeded as the active stabilization era and `v1.5.0+` gated behind a `GREEN` re-audit.
+- [x] AC1: WHEN `adw route --client codex --role reviewer` runs THE SYSTEM SHALL exit 0 resolving `gpt-6.3-astra` with zero profile conflict errors. verified(cmd): adw route --client codex --role reviewer exited 0 resolving gpt-6.3-astra.
+- [x] AC2: WHEN `.github/workflows/ticket-done.yml` is inspected THE SYSTEM SHALL call `AaronPG095/AI-Dev-Workflow/.github/workflows/reusable-ticket-done.yml@main` passing `pr-number` and `NOTION_TOKEN` secret. verified(inspect): ticket-done.yml calls AaronPG095/AI-Dev-Workflow/.github/workflows/reusable-ticket-done.yml@main.
+- [x] AC3: WHEN `node --check scripts/hooks/adw-hook.mjs` runs THE SYSTEM SHALL pass cleanly, and `handleStop` SHALL invoke global `adw check` when neither local nor sibling `ticket.mjs` exists. verified(cmd): node --check passed; handleStop falls back to global adw check in universal mode.
+- [x] AC4: WHEN `adw roadmap lint --strict` and `adw doctor` run THE SYSTEM SHALL both exit 0 with `v1.4.0` seeded as the active stabilization era and `v1.5.0+` gated behind a `GREEN` re-audit. verified(cmd): adw roadmap lint --strict passed (0 warnings) and adw doctor exited 0.
 
 ## Steps
 
-- [ ] Seed `docs/ROADMAP.md` with `v1.4.0` Stabilization & Hardening (active) and `v1.5.0` / `v2.0.0` (gated) (AC4)
-- [ ] Align `agentic.modelProfiles.codex` in `scripts/ticket.config.json` with canonical ADW schema (AC1)
-- [ ] Update `.github/workflows/ticket-done.yml` to call `reusable-ticket-done.yml@main` (AC2)
-- [ ] Fix universal-mode `handleStop` fallback in `scripts/hooks/adw-hook.mjs` (AC3)
-- [ ] Verify `adw route`, `adw doctor`, `adw roadmap lint --strict`, and `node --check scripts/hooks/adw-hook.mjs` (AC1, AC3, AC4)
+- [x] Seed `docs/ROADMAP.md` with `v1.4.0` Stabilization & Hardening (active) and `v1.5.0` / `v2.0.0` (gated) (AC4) verified: Seeded v1.4.0 roadmap and fixed ticket.config.json, ticket-done.yml, and adw-hook.mjs.
+- [x] Align `agentic.modelProfiles.codex` in `scripts/ticket.config.json` with canonical ADW schema (AC1) verified: Seeded v1.4.0 roadmap and fixed ticket.config.json, ticket-done.yml, and adw-hook.mjs.
+- [x] Update `.github/workflows/ticket-done.yml` to call `reusable-ticket-done.yml@main` (AC2) verified: Seeded v1.4.0 roadmap and fixed ticket.config.json, ticket-done.yml, and adw-hook.mjs.
+- [x] Fix universal-mode `handleStop` fallback in `scripts/hooks/adw-hook.mjs` (AC3) verified: Seeded v1.4.0 roadmap and fixed ticket.config.json, ticket-done.yml, and adw-hook.mjs.
+- [x] Verify `adw route`, `adw doctor`, `adw roadmap lint --strict`, and `node --check scripts/hooks/adw-hook.mjs` (AC1, AC3, AC4) verified: Seeded v1.4.0 roadmap and fixed ticket.config.json, ticket-done.yml, and adw-hook.mjs.
 
 ## Risks
 

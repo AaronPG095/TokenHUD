@@ -2,45 +2,55 @@
 
 ## Current Status
 
-- **Latest shipped:** v1.2.0 (Optional LLM Handoff Refiner & CLI).
-- **Active milestone:** v1.3.0 (Context Origin & Signed Release).
+- **Latest shipped:** v1.3.0 (Context Origin & Signed Release).
+- **Active milestone:** v1.4.0 (Stabilization & Hardening — `YELLOW` repo-health gate).
 
 ## Active Milestone
 
-### v1.3.0 — Context Origin & Signed Release
+### v1.4.0 — Stabilization & Hardening
 - **Status:** In Progress
-- **Goal:** Add broad estimated Instructions vs Working Context attribution, code signing, license/asset audit, and cross-platform contract readiness.
-- **Depends on:** v1.2.0
-- **Done when:** Release artifacts pass signature, privacy, accessibility, and smoke checks.
+- **Goal:** Clear all `P1` and `P2` findings from the `repo-health` audit (`dd03ba6`) so existing capabilities, CI, hooks, and modularization pass a **`GREEN` re-audit gate** before any `v1.5.0+` expansion.
+- **Depends on:** v1.3.0
+- **Done when:** `adw route`, `ticket-done.yml`, `adw-hook.mjs`, `HttpClient` reuse, `ContextOriginEstimator`, `AntigravityCatalog`, `MainWindow.Handoff.cs` extraction, and end-to-end CLI tests all pass cleanly and a fresh `repo-health` check returns `GREEN`.
 
-- [x] Release audit, optional code-signing hook, license inventory & cross-platform provider contracts — `docs/plans/TH-Plan-Release-Audit-And-Contracts-2026-12.plan.md`
-- [x] Context Origin Estimator — `docs/plans/TH-Plan-Context-Origin-Estimator-2026-12.plan.md`
+#### Phase 1: Tooling & CI Repair (`P1`)
+- [x] Fix `ticket.config.json` Codex profile schema, `ticket-done.yml` reusable workflow, and `adw-hook.mjs` universal-mode `handleStop` fallback — `docs/plans/TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12.plan.md`
+
+#### Phase 2: Core Correctness & Modularization (`P2`)
+- [ ] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
+- [ ] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
 
 ## Upcoming Milestones
 
-- None currently scheduled.
+### v1.5.0 — Multi-Client Parity & Eval Harness
+- **Status:** Planned
+- **Goal:** *(Locked behind `v1.4.0` `GREEN` re-audit gate)* Add live Claude Code & Cursor discovery parity, golden handoff evals, and UI settings controls for opt-in `HandoffRefiner`.
+- **Depends on:** v1.4.0
+- **Done when:** Multi-client discovery parity and golden handoff evals pass in CI.
+
+### v2.0.0 — Autonomous Context Lifecycle & Native Shells
+- **Status:** Planned
+- **Goal:** *(Locked behind `v1.5.0`)* Signed Windows distribution polish and native macOS SwiftUI shell over `docs/provider-contracts.md`.
+- **Depends on:** v1.5.0
+- **Done when:** Signed Windows installer and native macOS shell share provider-neutral contracts.
 
 ## Recently Shipped
 
+### v1.3.0 — Context Origin & Signed Release
+- **Status:** Shipped
+- [x] Context Origin Estimator (`#31`) — `docs/plans/TH-Plan-Context-Origin-Estimator-2026-12.plan.md`
+- [x] Release Audit, Optional Code-Signing Hook & Provider Contracts (`#32`) — `docs/plans/TH-Plan-Release-Audit-And-Contracts-2026-12.plan.md`
+
 ### v1.2.0 — Optional LLM Handoff Refiner & CLI
 - **Status:** Shipped
-- **Goal:** Layer optional local/cheap-model summarization (`IHandoffRefiner` via `local-llm-router`) and a lightweight `TokenHud.Cli` binary over `TokenHud.Core.Handoff` without weakening the passive metadata-only boundary.
-- **Depends on:** v1.1.0
-- **Done when:** Users can opt in to local/LLM-refined handoffs and generate State Packets from a terminal command.
-- [x] Standalone `TokenHud.Cli` headless handoff generator — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
-- [x] Optional LLM Handoff Refiner — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
+- [x] Optional LLM Handoff Refiner (`#29`) — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
+- [x] Standalone `TokenHud.Cli` (`#30`) — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
 
 ### v1.1.0 — Actionable Context & Session Handoff
 - **Status:** Shipped
-- **Goal:** Extend TokenHUD from a passive multi-provider context/quota monitor into an actionable, privacy-safe context-lifecycle companion with deterministic cross-client Session Handoff and polished Fluent Studio controls.
-- **Done when:** On-demand Session Handoff v0.1 ships for Codex and Antigravity behind provider-neutral interfaces (`ISessionTranscriptReader`, `IHandoffGenerator`, `IHandoffRefiner`), Expanded View styling issues are resolved, and all SelfTest checks pass with zero warnings.
-- **Depends on:** v1.0.0
-- **Repositories:** TokenHUD
-#### Phase 1: Deterministic Session Handoff & Styling Polish
-- [x] Cross-client deterministic Session Handoff v0.1 (`Codex` + `Antigravity` on-demand State Packet, Fluent Studio `PrimaryButton`/`TextBox`/`ScrollBar`/`Label` polish) — `docs/plans/TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12.plan.md`
-#### Phase 2: Native Multi-Provider Discovery & Tree Parity
-- [x] Live Antigravity catalog discovery (`brain/*/transcript.jsonl`, `.pbtxt` titles/archived, `.system_generated/subagents/` tree nesting, `input + cache_read + output` math) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
-- [x] Claude Code session handoff reader (`ISessionTranscriptReader`) — `docs/plans/TH-Plan-Claude-Code-Handoff-Reader-2026-12.plan.md`
+- [x] Cross-client deterministic Session Handoff v0.1 (`#26`) — `docs/plans/TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12.plan.md`
+- [x] Live Antigravity catalog discovery (`#27`) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
+- [x] Claude Code session handoff reader (`#28`) — `docs/plans/TH-Plan-Claude-Code-Handoff-Reader-2026-12.plan.md`
 
 ### v1.0.0 — Fluent Studio Multi-Provider HUD Foundation
 - **Status:** Shipped
@@ -59,9 +69,7 @@
 
 ## Backlog (Unassigned)
 
-- [ ] Fix upstream `adw-hook.mjs` `handleStop` universal-mode fallback when `scripts/ticket.mjs` is absent
-- [ ] Add `TokenHud.Cli` command for generating handoff packets headlessly
-- [ ] Add native macOS SwiftUI shell once provider-neutral contracts stabilize
+- [ ] Native macOS SwiftUI shell once `v1.5.0` completes
 
 ## Standing Principles
 

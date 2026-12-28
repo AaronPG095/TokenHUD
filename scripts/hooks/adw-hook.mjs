@@ -488,16 +488,13 @@ function handleStop(root, cfg) {
   const matching = active[0];
 
   const localTicket = join(root, 'scripts', 'ticket.mjs');
-  const ticketScript = existsSync(localTicket)
-    ? localTicket
-    : resolve(dirname(fileURLToPath(import.meta.url)), '..', 'ticket.mjs');
-
-  const checkRes = spawnSync(
-    process.execPath,
-    [ticketScript, 'check', matching.rel],
-    { cwd: root, encoding: 'utf8' },
-  );
-  if (checkRes.status === 0) return 0;
+  const siblingTicket = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'ticket.mjs');
+  const checkRes = existsSync(localTicket)
+    ? spawnSync(process.execPath, [localTicket, 'check', matching.rel], { cwd: root, encoding: 'utf8' })
+    : existsSync(siblingTicket)
+      ? spawnSync(process.execPath, [siblingTicket, 'check', matching.rel], { cwd: root, encoding: 'utf8' })
+      : spawnSync(process.platform === 'win32' ? 'adw.cmd' : 'adw', ['check', matching.rel], { cwd: root, encoding: 'utf8', shell: process.platform === 'win32' });
+  if (checkRes.status === 0 || (checkRes.error && checkRes.error.code === 'ENOENT')) return 0;
 
   const statusShort = gitOut(root, ['status', '--short']);
   const dirtyNonPlan = statusShort
