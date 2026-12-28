@@ -13,7 +13,7 @@
 - **Depends on:** v1.2.0
 - **Done when:** Release artifacts pass signature, privacy, accessibility, and smoke checks.
 
-- [ ] Release audit, optional code-signing hook, license inventory & cross-platform provider contracts — `docs/plans/TH-Plan-Release-Audit-And-Contracts-2026-12.plan.md`
+- [x] Release audit, optional code-signing hook, license inventory & cross-platform provider contracts — `docs/plans/TH-Plan-Release-Audit-And-Contracts-2026-12.plan.md`
 - [x] Context Origin Estimator — `docs/plans/TH-Plan-Context-Origin-Estimator-2026-12.plan.md`
 
 ## Upcoming Milestones
