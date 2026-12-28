@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Context Origin Estimator
 ticket: https://app.notion.com/p/TH-Plan-Feature-Context-Origin-Estimator-4440b9c6786f81dda5dfd84cb80a0335
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 126bd42f-5eaa-48fe-adb0-0b2989c6b3a7
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: e336adb88c5944fc6c5e396783a81d057a28981e9b4f0018d08389d69e4a0774
+pr: https://github.com/AaronPG095/TokenHUD/pull/31
 ---
 # Context Origin Estimator
 
