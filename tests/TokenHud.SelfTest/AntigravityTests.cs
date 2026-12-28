@@ -25,7 +25,7 @@ internal static class AntigravityTests
             await File.WriteAllTextAsync(Path.Combine(subagentsDir, $"{childId}.json"), "{\"role\":\"Researcher\"}");
             await File.WriteAllTextAsync(
                 Path.Combine(annotationsDir, $"{convId}.pbtxt"),
-                "title:\"Refactor Auth Middleware\" archived:true last_user_view_time:{seconds:1794588706}\n");
+                "title:\"Refactor \\\\ \\\"Auth\\\" Middleware\" archived:true last_user_view_time:{seconds:1794588706}\n");
 
             var catalog = await new AntigravityCatalog(new AntigravityPaths(tempHome)).LoadAsync();
             Require(catalog.DatabaseAvailable, "Antigravity catalog should report available when brain directory exists.");
@@ -33,7 +33,7 @@ internal static class AntigravityTests
 
             var parent = catalog.Threads.Single(t => t.Id == convId);
             Require(parent.Provider == "Antigravity", $"Expected Provider=Antigravity, got {parent.Provider}.");
-            Require(parent.Title == "Refactor Auth Middleware", $"Expected clean title, got '{parent.Title}'.");
+            Require(parent.Title == "Refactor \\ \"Auth\" Middleware", $"Expected unescaped title, got '{parent.Title}'.");
             Require(parent.Archived, "Expected archived:true to be parsed.");
 
             var child = catalog.Threads.Single(t => t.Id == childId);

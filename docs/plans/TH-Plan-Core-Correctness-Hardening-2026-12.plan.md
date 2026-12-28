@@ -1,7 +1,7 @@
 ---
 title: Plan - Bug: Core Correctness Hardening
 ticket: https://app.notion.com/p/TH-Plan-Bug-Core-Correctness-Hardening-4440b9c6786f81e1b215d21b1bb5b520
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: patch
 dependsOn: 
 devTicketKey: TH:TH-Plan-Core-Correctness-Hardening-2026-12
 agent: Codex
+branch: codex/v1-4-core-hardening
+worktree: TokenHUD
 ---
 # Core Correctness Hardening
 
@@ -31,18 +33,18 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN `MainWindow.GenerateHandoffAsync` invokes `HttpHandoffRefiner` THE SYSTEM SHALL reuse a single shared `static readonly HttpClient` instance instead of allocating an undisposed `HttpClient` per click.
-- [ ] AC2: WHEN `ContextOriginEstimator.Estimate` runs on a `contextLoad < 8_000` with cached-prefix basis THE SYSTEM SHALL cap `InstructionsTokens` at `45%` of `contextLoad` while maintaining `InstructionsTokens + WorkingContextTokens == contextLoad`.
-- [ ] AC3: WHEN `AntigravityCatalog.UnescapePbtxtString` parses escaped backslashes and quotes (e.g., `\\"`) and `SnapshotBuilder` merges mixed-case IDs THE SYSTEM SHALL unescape in a single pass without double-unescaping and deduplicate IDs case-insensitively.
-- [ ] AC4: WHEN `HandoffRefinerTests` runs THE SYSTEM SHALL directly exercise both timeout and invalid-JSON fallback branches and `dotnet run --project tests/TokenHud.SelfTest` SHALL pass all checks with zero warnings.
+- [x] AC1: WHEN `MainWindow.GenerateHandoffAsync` invokes `HttpHandoffRefiner` THE SYSTEM SHALL reuse a single shared `static readonly HttpClient` instance instead of allocating an undisposed `HttpClient` per click. verified(inspect): MainWindow.xaml.cs reuses SharedRefinerHttpClient and compiles cleanly to temp OutDir (0 warnings).
+- [x] AC2: WHEN `ContextOriginEstimator.Estimate` runs on a `contextLoad < 8_000` with cached-prefix basis THE SYSTEM SHALL cap `InstructionsTokens` at `45%` of `contextLoad` while maintaining `InstructionsTokens + WorkingContextTokens == contextLoad`. verified(test): ContextOriginTests passed including small-load 45% cap assertion.
+- [x] AC3: WHEN `AntigravityCatalog.UnescapePbtxtString` parses escaped backslashes and quotes (e.g., `\\"`) and `SnapshotBuilder` merges mixed-case IDs THE SYSTEM SHALL unescape in a single pass without double-unescaping and deduplicate IDs case-insensitively. verified(test): AntigravityTests verified backslash+quote single-pass unescape; SnapshotBuilder uses OrdinalIgnoreCase.
+- [x] AC4: WHEN `HandoffRefinerTests` runs THE SYSTEM SHALL directly exercise both timeout and invalid-JSON fallback branches and `dotnet run --project tests/TokenHud.SelfTest` SHALL pass all checks with zero warnings. verified(test): HandoffRefinerTests covers timeout and invalid-JSON fallback; SelfTest passed 36/36 checks.
 
 ## Steps
 
-- [ ] Reuse shared `static readonly HttpClient` in `MainWindow.xaml.cs` (AC1)
-- [ ] Fix `ContextOriginEstimator` `< 8k` 45% cap and add test in `ContextOriginTests.cs` (AC2)
-- [ ] Fix `AntigravityCatalog.UnescapePbtxtString` with single-pass regex and `SnapshotBuilder` case-insensitive merge, plus test in `AntigravityTests.cs` (AC3)
-- [ ] Add timeout and invalid-JSON fallback assertions to `HandoffRefinerTests.cs` (AC4)
-- [ ] Verify `TokenHud.Core`, `TokenHud.Cli`, `TokenHud.SelfTest` build cleanly and all SelfTest checks pass (AC4)
+- [x] Reuse shared `static readonly HttpClient` in `MainWindow.xaml.cs` (AC1) verified: Fixed HttpClient reuse, ContextOriginEstimator 45% cap, AntigravityCatalog unescape, SnapshotBuilder merge, and refiner tests.
+- [x] Fix `ContextOriginEstimator` `< 8k` 45% cap and add test in `ContextOriginTests.cs` (AC2) verified: Fixed HttpClient reuse, ContextOriginEstimator 45% cap, AntigravityCatalog unescape, SnapshotBuilder merge, and refiner tests.
+- [x] Fix `AntigravityCatalog.UnescapePbtxtString` with single-pass regex and `SnapshotBuilder` case-insensitive merge, plus test in `AntigravityTests.cs` (AC3) verified: Fixed HttpClient reuse, ContextOriginEstimator 45% cap, AntigravityCatalog unescape, SnapshotBuilder merge, and refiner tests.
+- [x] Add timeout and invalid-JSON fallback assertions to `HandoffRefinerTests.cs` (AC4) verified: Fixed HttpClient reuse, ContextOriginEstimator 45% cap, AntigravityCatalog unescape, SnapshotBuilder merge, and refiner tests.
+- [x] Verify `TokenHud.Core`, `TokenHud.Cli`, `TokenHud.SelfTest` build cleanly and all SelfTest checks pass (AC4) verified: Fixed HttpClient reuse, ContextOriginEstimator 45% cap, AntigravityCatalog unescape, SnapshotBuilder merge, and refiner tests.
 
 ## Risks
 

@@ -31,7 +31,7 @@ public sealed class SnapshotBuilder
             ? codexCatalog.Threads
             : codexCatalog.Threads
                 .Concat(agyCatalog.Threads)
-                .DistinctBy(item => item.Id, StringComparer.Ordinal)
+                .DistinctBy(item => item.Id, StringComparer.OrdinalIgnoreCase)
                 .ToArray();
         var databaseAvailable = codexCatalog.DatabaseAvailable || (agyCatalog?.DatabaseAvailable ?? false);
         var status = agyCatalog is not null && agyCatalog.Threads.Count > 0

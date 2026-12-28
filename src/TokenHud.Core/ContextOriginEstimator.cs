@@ -51,8 +51,10 @@ public static class ContextOriginEstimator
         {
             // Cached prefix is an upper-bound proxy for stable instructions/system context; cap at 45%
             // when no explicit baseline is available so growing conversation history stays under Working Context.
-            var heuristic = Math.Min(latestContext.CachedInputTokens, (long)Math.Round(contextLoad * DefaultInstructionCapRatio));
-            instructions = Math.Clamp(Math.Max(Math.Min(DefaultInstructionFloorTokens, contextLoad), heuristic), 0, contextLoad);
+            var cap = (long)Math.Round(contextLoad * DefaultInstructionCapRatio);
+            var heuristic = Math.Min(latestContext.CachedInputTokens, cap);
+            var floor = Math.Min(DefaultInstructionFloorTokens, cap);
+            instructions = Math.Clamp(Math.Max(floor, heuristic), 0, contextLoad);
             basis = "cached-prefix";
         }
         else
