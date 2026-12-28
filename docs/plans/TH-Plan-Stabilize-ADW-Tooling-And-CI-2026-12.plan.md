@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12
 agent: Codex
 branch: codex/v1-4-stabilize-tooling-ci
 worktree: TokenHUD
+reviewedBy: Gemini
+reviewVerdict: pass
+reviewSession: 00ca17db-cba4-45b7-8511-00a79d71df48
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: 3459c15b7add565de1edf18b9bbe4aae49d9ac851943caecda988806d5a7009a
 ---
 # Stabilize ADW Tooling And CI
 
@@ -60,3 +66,4 @@ Aaron approved Option A: "Seed ROADMAP.md and then ADW loop through all suggeste
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 17:09 UTC, Gemini (review: pass): All 4 ACs satisfied: canonical Codex modelProfiles, reusable ticket-done.yml, adw-hook.mjs handleStop fallback, and v1.4.0 roadmap lint pass. [reviewer: 00ca17db-cba4-45b7-8511-00a79d71df48]
