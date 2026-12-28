@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Standalone-TokenHud-Cli-2026-12
 agent: Codex
 branch: codex/tokenhud-cli
 worktree: TokenHUD
+reviewedBy: Gemini
+reviewVerdict: pass
+reviewSession: 553e88e1-aca9-41fd-9be4-86ac47d19620
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: c81438b2ddcddfb29e796c3362b4554a8f0ae239ff885eb8fa178db697d8d32d
 ---
 # Standalone TokenHud Cli
 
@@ -60,3 +66,4 @@ Aaron requested `/adw-loop Through the remaining milestones 1.2 and 1.3. codex` 
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 12:08 UTC, Gemini (review: pass): All 4 ACs satisfied: HandoffAutoDetector, tokenhud-cli stdout/--out/--max-tokens/--refine, clean error exits, TokenHud.slnx entry, and 34/34 SelfTest checks. [reviewer: 553e88e1-aca9-41fd-9be4-86ac47d19620]
