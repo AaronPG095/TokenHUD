@@ -1,7 +1,7 @@
 ---
 title: Plan - Refactor: Modularize Handoff And Cli Tests
 ticket: https://app.notion.com/p/TH-Plan-Refactor-Modularize-Handoff-And-Cli-Tests-4440b9c6786f81f49974c46396b7cefd
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: patch
 dependsOn: 
 devTicketKey: TH:TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12
 agent: Codex
+branch: codex/v1-4-modularize-and-cli-e2e
+worktree: TokenHUD
 ---
 # Modularize Handoff And Cli Tests
 
@@ -29,15 +31,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: WHEN Handoff UI handlers are moved THE SYSTEM SHALL host them in `src/TokenHud.App/MainWindow.Handoff.cs` (`partial class MainWindow`), reducing `MainWindow.xaml.cs` by ~190 lines with zero behavioral change.
-- [ ] AC2: WHEN `CliHandoffTests.RunsTokenHudCliEndToEndAsync` executes `tokenhud-cli` on an anonymized Codex rollout with `--out` and on a missing path THE SYSTEM SHALL produce a valid 6-section Markdown file (`exit 0`) and exit non-zero cleanly on the missing path.
-- [ ] AC3: WHEN `TokenHud.Core`, `TokenHud.Cli`, `TokenHud.SelfTest`, and `TokenHud.App` (to temp `OutDir`) build and `TokenHud.SelfTest` runs THE SYSTEM SHALL exit 0 with zero warnings and all checks passing.
+- [x] AC1: WHEN Handoff UI handlers are moved THE SYSTEM SHALL host them in `src/TokenHud.App/MainWindow.Handoff.cs` (`partial class MainWindow`), reducing `MainWindow.xaml.cs` by ~190 lines with zero behavioral change. verified(inspect): Handoff fields and handlers moved cleanly into MainWindow.Handoff.cs, reducing MainWindow.xaml.cs by 199 lines.
+- [x] AC2: WHEN `CliHandoffTests.RunsTokenHudCliEndToEndAsync` executes `tokenhud-cli` on an anonymized Codex rollout with `--out` and on a missing path THE SYSTEM SHALL produce a valid 6-section Markdown file (`exit 0`) and exit non-zero cleanly on the missing path. verified(test): CliHandoffTests.RunsTokenHudCliEndToEndAsync verified --out Markdown file and non-zero exit on missing path.
+- [x] AC3: WHEN `TokenHud.Core`, `TokenHud.Cli`, `TokenHud.SelfTest`, and `TokenHud.App` (to temp `OutDir`) build and `TokenHud.SelfTest` runs THE SYSTEM SHALL exit 0 with zero warnings and all checks passing. verified(cmd): All 4 projects built with 0 warnings (App to temp OutDir); SelfTest passed 37/37 checks.
 
 ## Steps
 
-- [ ] Extract Handoff fields and methods from `MainWindow.xaml.cs` into `src/TokenHud.App/MainWindow.Handoff.cs` (AC1)
-- [ ] Add `RunsTokenHudCliEndToEndAsync` to `tests/TokenHud.SelfTest/CliHandoffTests.cs` and register it in `Program.cs` (AC2)
-- [ ] Verify builds (including `TokenHud.App` to temp `OutDir`) and run `TokenHud.SelfTest` (AC3)
+- [x] Extract Handoff fields and methods from `MainWindow.xaml.cs` into `src/TokenHud.App/MainWindow.Handoff.cs` (AC1) verified: Extracted MainWindow.Handoff.cs, added CLI e2e test, and verified 4 project builds + 37/37 SelfTest.
+- [x] Add `RunsTokenHudCliEndToEndAsync` to `tests/TokenHud.SelfTest/CliHandoffTests.cs` and register it in `Program.cs` (AC2) verified: Extracted MainWindow.Handoff.cs, added CLI e2e test, and verified 4 project builds + 37/37 SelfTest.
+- [x] Verify builds (including `TokenHud.App` to temp `OutDir`) and run `TokenHud.SelfTest` (AC3) verified: Extracted MainWindow.Handoff.cs, added CLI e2e test, and verified 4 project builds + 37/37 SelfTest.
 
 ## Risks
 

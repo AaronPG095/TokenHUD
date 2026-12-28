@@ -18,7 +18,7 @@
 
 #### Phase 2: Core Correctness & Modularization (`P2`)
 - [x] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
-- [ ] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
+- [x] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
 
 ## Upcoming Milestones
 
