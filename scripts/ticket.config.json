@@ -49,10 +49,26 @@
     },
     "modelProfiles": {
       "codex": {
-        "planner": "gpt-6.3-astra",
-        "builder": "gpt-6-luna",
-        "fixer": "gpt-6-luna",
-        "reviewer": "gpt-6.3-astra"
+        "models": {
+          "builder": "gpt-6-luna",
+          "planner": "gpt-6.3-astra",
+          "fixer": "gpt-6-luna",
+          "reviewer": "gpt-6.3-astra"
+        },
+        "reasoning": {
+          "builder": "medium",
+          "planner": "medium",
+          "fixer": "medium",
+          "reviewer": "medium"
+        },
+        "offload": {
+          "privacy": "local",
+          "tasks": [
+            "commit_msg",
+            "log_trim",
+            "classify"
+          ]
+        }
       }
     }
   },
