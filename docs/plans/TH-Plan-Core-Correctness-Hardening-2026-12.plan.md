@@ -1,7 +1,7 @@
 ---
 title: Plan - Bug: Core Correctness Hardening
 ticket: https://app.notion.com/p/TH-Plan-Bug-Core-Correctness-Hardening-4440b9c6786f81e1b215d21b1bb5b520
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 56df318a-5726-47d4-bb5e-77f6c9f43efb
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 21ae8111794aa0e5eef8335c9fe58b15300c818b826bda85f8f94d51060c87b7
+pr: https://github.com/AaronPG095/TokenHUD/pull/34
 ---
 # Core Correctness Hardening
 
