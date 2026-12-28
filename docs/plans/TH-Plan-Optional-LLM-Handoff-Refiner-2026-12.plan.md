@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Optional LLM Handoff Refiner
 ticket: https://app.notion.com/p/TH-Plan-Feature-Optional-LLM-Handoff-Refiner-4440b9c6786f817c91ccdc084ea7840a
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: e00ad95e-152a-4961-82e1-cdf5bc0e8753
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 588c4305ea53790660e44277c7ad94c981432006922142ccd3a56910c7f3478a
+pr: https://github.com/AaronPG095/TokenHUD/pull/29
 ---
 # Optional LLM Handoff Refiner
 
