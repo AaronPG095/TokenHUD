@@ -1,0 +1,59 @@
+---
+title: Plan - Feature: Context Origin Estimator
+ticket: https://app.notion.com/p/TH-Plan-Feature-Context-Origin-Estimator-4440b9c6786f81dda5dfd84cb80a0335
+status: planned
+priority: 
+state: 
+due: 
+appetite: S
+version: 1.3.0
+impact: minor
+dependsOn: 
+devTicketKey: TH:TH-Plan-Context-Origin-Estimator-2026-12
+agent: Codex
+---
+# Context Origin Estimator
+
+## Summary
+
+Add a broad, clearly labelled `Instructions` vs `Working Context` estimator (`ContextOriginEstimator` in `src/TokenHud.Core/`) that uses only numeric token history and optional workspace instruction metadata (never displaying prompt text or rule names), and surface the estimate cleanly in Expanded View's `OriginStatusLabel` with anonymized unit tests.
+
+## Context
+
+- `DESIGN.md` and `PRODUCT.md` call for a broad, clearly labelled estimated split between instruction-like input (rules/system instructions) and working context without exposing individual rule names or message content.
+- `MainWindow.xaml.cs` currently sets `OriginStatusLabel.Text` to `"Experimental <Provider> adapter · Context origin unavailable"`.
+- `v1.3.0` is now the active milestone in `docs/ROADMAP.md`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: WHEN `ContextOriginEstimator.Estimate` is called with a `ChatUsage` or `IReadOnlyList<UsageSnapshot>` and optional `cachedInstructionBaselineTokens` THE SYSTEM SHALL return a clearly labelled estimated `ContextOriginEstimate` (`InstructionsTokens`, `WorkingContextTokens`, `InstructionsPercent`, `WorkingPercent`, `Basis`, `IsEstimated: true`) whose components sum exactly to `ContextLoad`.
+- [ ] AC2: WHEN `ContextLoad` is unavailable or `<= 0` THE SYSTEM SHALL return `null` (never fabricate percentages or display misleading numbers).
+- [ ] AC3: WHEN `MainWindow` renders Expanded View for a tracked chat with measured context THE SYSTEM SHALL display the broad estimated split in `OriginStatusLabel` (clearly prefixed `Est.`) with zero prompt or rule names exposed.
+- [ ] AC4: WHEN `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` run THE SYSTEM SHALL build with zero warnings (`TreatWarningsAsErrors=true`) and pass all existing and anonymized `ContextOriginTests.cs` checks.
+
+## Steps
+
+- [ ] Implement `ContextOriginEstimate` and `ContextOriginEstimator` in `src/TokenHud.Core/ContextOriginEstimator.cs` (AC1, AC2)
+- [ ] Surface the broad estimated split in `MainWindow.xaml.cs` `OriginStatusLabel` (AC3)
+- [ ] Add anonymized tests in `tests/TokenHud.SelfTest/ContextOriginTests.cs` and register them in `Program.cs` (AC1, AC2, AC4)
+- [ ] Verify `dotnet build TokenHud.slnx` and `dotnet run --project tests/TokenHud.SelfTest` pass (AC4)
+
+## Risks
+
+- Presenting an estimate as exact fact; mitigated by always returning `IsEstimated = true` and prefixing UI labels with `"Est."`.
+
+## Out of scope
+
+- Code signing hook, third-party license audit, and cross-platform provider contract docs (Loop 9 / final `v1.3.0` PR).
+
+## Notes
+
+Aaron requested `/adw-loop Through the remaining milestones 1.2 and 1.3. codex` on 2026-12-28.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
