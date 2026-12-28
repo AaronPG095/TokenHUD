@@ -1,7 +1,7 @@
 ---
 title: Plan - Chore: Stabilize ADW Tooling And CI
 ticket: https://app.notion.com/p/TH-Plan-Chore-Stabilize-ADW-Tooling-And-CI-4440b9c6786f8131abdbcba7e040be07
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 00ca17db-cba4-45b7-8511-00a79d71df48
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 3459c15b7add565de1edf18b9bbe4aae49d9ac851943caecda988806d5a7009a
+pr: https://github.com/AaronPG095/TokenHUD/pull/33
 ---
 # Stabilize ADW Tooling And CI
 
