@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Standalone TokenHud Cli
 ticket: https://app.notion.com/p/TH-Plan-Feature-Standalone-TokenHud-Cli-4440b9c6786f81ca9992e075f16e5518
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 553e88e1-aca9-41fd-9be4-86ac47d19620
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: c81438b2ddcddfb29e796c3362b4554a8f0ae239ff885eb8fa178db697d8d32d
+pr: https://github.com/AaronPG095/TokenHUD/pull/30
 ---
 # Standalone TokenHud Cli
 
