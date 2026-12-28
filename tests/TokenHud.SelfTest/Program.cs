@@ -34,6 +34,7 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("fails closed when handoff refiner is disabled, invalid, or errors", HandoffRefinerTests.FailsClosedOnDisabledInvalidOrErrorAsync),
     ("preserves opt-in handoff refiner settings defaults", HandoffRefinerTests.PreservesOptInSettingsDefaultsAsync),
     ("auto-detects Codex, Antigravity, and Claude Code transcripts", CliHandoffTests.AutoDetectsAllSupportedProvidersAsync),
+    ("runs tokenhud-cli end-to-end with --out and missing-file exit", CliHandoffTests.RunsTokenHudCliEndToEndAsync),
     ("estimates Instructions vs Working Context origin safely", ContextOriginTests.EstimatesInstructionsAndWorkingContextAsync),
     ("returns null context origin when load is unavailable or zero", ContextOriginTests.ReturnsNullWhenContextUnavailableOrZeroAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
