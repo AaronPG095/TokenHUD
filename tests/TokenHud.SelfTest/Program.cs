@@ -30,6 +30,9 @@ var tests = new List<(string Name, Func<Task> Run)>
     ("generates a lean Markdown State Packet from a Claude Code transcript", ClaudeHandoffTests.GeneratesLeanStatePacketFromClaudeTranscriptAsync),
     ("handles missing, empty, and malformed Claude Code transcripts safely", ClaudeHandoffTests.HandlesMissingEmptyAndMalformedClaudeLogsAsync),
     ("enforces the Claude Code handoff max token budget", ClaudeHandoffTests.EnforcesClaudeHandoffMaxTokenBudgetAsync),
+    ("refines handoff draft over HTTP and enforces budget", HandoffRefinerTests.RefinesDraftAndEnforcesBudgetAsync),
+    ("fails closed when handoff refiner is disabled, invalid, or errors", HandoffRefinerTests.FailsClosedOnDisabledInvalidOrErrorAsync),
+    ("preserves opt-in handoff refiner settings defaults", HandoffRefinerTests.PreservesOptInSettingsDefaultsAsync),
     ("reads the local Codex metadata catalog", ReadLocalCatalogAsync),
     ("builds a live privacy-safe HUD snapshot", BuildLiveSnapshotAsync),
 };

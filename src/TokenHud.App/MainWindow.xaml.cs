@@ -1634,10 +1634,22 @@ public partial class MainWindow : Window
         ISessionTranscriptReader reader = string.Equals(provider, "Antigravity", StringComparison.OrdinalIgnoreCase)
             ? _antigravityTranscriptReader
             : _transcriptReader;
+        var handoffOptions = new HandoffOptions();
+        var refinerOptions = new HandoffRefinerOptions(
+            _settings.HandoffRefinerEnabled,
+            _settings.HandoffRefinerEndpoint,
+            _settings.HandoffRefinerModel);
         var packet = await Task.Run(async () =>
         {
             var document = await reader.ReadAsync(path, hint).ConfigureAwait(false);
-            return _handoffGenerator.Generate(document);
+            var draft = _handoffGenerator.Generate(document, handoffOptions);
+            if (!refinerOptions.Enabled)
+            {
+                return draft;
+            }
+
+            var refiner = new HttpHandoffRefiner(refinerOptions);
+            return await refiner.RefineAsync(draft, document, handoffOptions).ConfigureAwait(false);
         });
 
         await _diagnostics.WriteAsync(

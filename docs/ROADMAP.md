@@ -2,32 +2,21 @@
 
 ## Current Status
 
-- **Latest shipped:** v1.0.0
-- **Active milestone:** v1.1.0
+- **Latest shipped:** v1.1.0 (Actionable Context & Session Handoff).
+- **Active milestone:** v1.2.0 (Optional LLM Handoff Refiner & CLI).
 
 ## Active Milestone
 
-### v1.1.0 — Actionable Context & Session Handoff
-- **Status:** In Progress
-- **Goal:** Extend TokenHUD from a passive multi-provider context/quota monitor into an actionable, privacy-safe context-lifecycle companion with deterministic cross-client Session Handoff and polished Fluent Studio controls.
-- **Done when:** On-demand Session Handoff v0.1 ships for Codex and Antigravity behind provider-neutral interfaces (`ISessionTranscriptReader`, `IHandoffGenerator`, `IHandoffRefiner`), Expanded View styling issues are resolved, and all SelfTest checks pass with zero warnings.
-- **Depends on:** v1.0.0
-- **Repositories:** TokenHUD
-
-#### Phase 1: Deterministic Session Handoff & Styling Polish
-- [x] Cross-client deterministic Session Handoff v0.1 (`Codex` + `Antigravity` on-demand State Packet, Fluent Studio `PrimaryButton`/`TextBox`/`ScrollBar`/`Label` polish) — `docs/plans/TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12.plan.md`
-
-#### Phase 2: Native Multi-Provider Discovery & Tree Parity
-- [x] Live Antigravity catalog discovery (`brain/*/transcript.jsonl`, `.pbtxt` titles/archived, `.system_generated/subagents/` tree nesting, `input + cache_read + output` math) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
-- [x] Claude Code session handoff reader (`ISessionTranscriptReader`) — `docs/plans/TH-Plan-Claude-Code-Handoff-Reader-2026-12.plan.md`
-
-## Upcoming Milestones
-
 ### v1.2.0 — Optional LLM Handoff Refiner & CLI
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** Layer optional local/cheap-model summarization (`IHandoffRefiner` via `local-llm-router`) and a lightweight `TokenHud.Cli` binary over `TokenHud.Core.Handoff` without weakening the passive metadata-only boundary.
 - **Depends on:** v1.1.0
 - **Done when:** Users can opt in to local/LLM-refined handoffs and generate State Packets from a terminal command.
+
+- [ ] Standalone `TokenHud.Cli` headless handoff generator — `docs/plans/TH-Plan-Standalone-TokenHud-Cli-2026-12.plan.md`
+- [x] Optional LLM Handoff Refiner — `docs/plans/TH-Plan-Optional-LLM-Handoff-Refiner-2026-12.plan.md`
+
+## Upcoming Milestones
 
 ### v1.3.0 — Context Origin & Signed Release
 - **Status:** Planned
@@ -36,6 +25,18 @@
 - **Done when:** Release artifacts pass signature, privacy, accessibility, and smoke checks.
 
 ## Recently Shipped
+
+### v1.1.0 — Actionable Context & Session Handoff
+- **Status:** Shipped
+- **Goal:** Extend TokenHUD from a passive multi-provider context/quota monitor into an actionable, privacy-safe context-lifecycle companion with deterministic cross-client Session Handoff and polished Fluent Studio controls.
+- **Done when:** On-demand Session Handoff v0.1 ships for Codex and Antigravity behind provider-neutral interfaces (`ISessionTranscriptReader`, `IHandoffGenerator`, `IHandoffRefiner`), Expanded View styling issues are resolved, and all SelfTest checks pass with zero warnings.
+- **Depends on:** v1.0.0
+- **Repositories:** TokenHUD
+#### Phase 1: Deterministic Session Handoff & Styling Polish
+- [x] Cross-client deterministic Session Handoff v0.1 (`Codex` + `Antigravity` on-demand State Packet, Fluent Studio `PrimaryButton`/`TextBox`/`ScrollBar`/`Label` polish) — `docs/plans/TH-Plan-Cross-Client-Session-Handoff-v0-1-2026-12.plan.md`
+#### Phase 2: Native Multi-Provider Discovery & Tree Parity
+- [x] Live Antigravity catalog discovery (`brain/*/transcript.jsonl`, `.pbtxt` titles/archived, `.system_generated/subagents/` tree nesting, `input + cache_read + output` math) — `docs/plans/TH-Plan-Live-Antigravity-Discovery-2026-12.plan.md`
+- [x] Claude Code session handoff reader (`ISessionTranscriptReader`) — `docs/plans/TH-Plan-Claude-Code-Handoff-Reader-2026-12.plan.md`
 
 ### v1.0.0 — Fluent Studio Multi-Provider HUD Foundation
 - **Status:** Shipped
