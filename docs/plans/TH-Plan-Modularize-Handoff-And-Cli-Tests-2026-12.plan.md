@@ -1,7 +1,7 @@
 ---
 title: Plan - Refactor: Modularize Handoff And Cli Tests
 ticket: https://app.notion.com/p/TH-Plan-Refactor-Modularize-Handoff-And-Cli-Tests-4440b9c6786f81f49974c46396b7cefd
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 32f9bf96-ba95-43c2-9e06-83ca8636f085
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: a28b690984175c72873035c1ec0b7866f36fe43f559765fc9b890ed8bef798b2
+pr: https://github.com/AaronPG095/TokenHUD/pull/35
 ---
 # Modularize Handoff And Cli Tests
 
