@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Release Audit And Contracts
 ticket: https://app.notion.com/p/TH-Plan-Feature-Release-Audit-And-Contracts-4440b9c6786f81f3bfd4d26389e6bb4d
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 9ba666aa-d6d8-44d5-a587-9a82dc67c276
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 3325382422443bfc37c68c0168e161455c4407237fe0ca9e7da55c4a7f96c6c8
+pr: https://github.com/AaronPG095/TokenHUD/pull/32
 ---
 # Release Audit And Contracts
 
