@@ -281,9 +281,10 @@ public partial class MainWindow : Window
             {
                 TrackedTitle.Text = DisplayTitle(tracked.Root);
                 UpdateContextMeter(tracked.Analysis, tracked.Budget);
-                OriginStatusLabel.Text = tracked.Analysis.Zone == BudgetZone.Unavailable
+                var origin = ContextOriginEstimator.Estimate(tracked);
+                OriginStatusLabel.Text = origin is null
                     ? "Context measurement unavailable"
-                    : $"Experimental {tracked.Root.Provider} adapter · Context origin unavailable";
+                    : $"Experimental {tracked.Root.Provider} adapter · Est. {FormatTokens(origin.InstructionsTokens)} instructions ({origin.InstructionsPercent:0}%) / {FormatTokens(origin.WorkingContextTokens)} working ({origin.WorkingPercent:0}%)";
 
                 UpdateBreakdown(tracked);
                 UpdateThreadGrid(tracked);
