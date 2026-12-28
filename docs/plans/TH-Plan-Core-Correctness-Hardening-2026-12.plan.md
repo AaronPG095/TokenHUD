@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Core-Correctness-Hardening-2026-12
 agent: Codex
 branch: codex/v1-4-core-hardening
 worktree: TokenHUD
+reviewedBy: Gemini
+reviewVerdict: pass
+reviewSession: 56df318a-5726-47d4-bb5e-77f6c9f43efb
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: 21ae8111794aa0e5eef8335c9fe58b15300c818b826bda85f8f94d51060c87b7
 ---
 # Core Correctness Hardening
 
@@ -61,3 +67,4 @@ Aaron approved Option A: "Seed ROADMAP.md and then ADW loop through all suggeste
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 17:11 UTC, Gemini (review: pass): All 4 ACs satisfied: shared HttpClient, 45% ContextOrigin cap, single-pass pbtxt unescape, OrdinalIgnoreCase merge, and timeout/invalid-JSON refiner tests. [reviewer: 56df318a-5726-47d4-bb5e-77f6c9f43efb]
