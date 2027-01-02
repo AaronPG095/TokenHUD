@@ -13,7 +13,6 @@
 - **Depends on:** v1.4.0
 - **Done when:** Multi-client discovery parity and golden handoff evals pass in CI.
 #### Phase 1: CI & Workflow Housekeeping (`P1`)
-- Planned: Fix `ticket-done.yml` `pull_request_target` `startup_failure` on GitHub Actions
 #### Phase 2: Multi-Client Handoff & Discovery Parity (`P2`)
 - Planned: Wire `HandoffAutoDetector` and `ClaudeCodeTranscriptReader` into `MainWindow.Handoff.cs` and add metadata-only Claude Code live discovery
 - Planned: Add Cursor handoff parity or document explicit ADR 0002 import-only capability boundary
@@ -21,6 +20,7 @@
 - Planned: Add Settings UI controls for opt-in `HandoffRefiner` (Enabled, Endpoint, Model) with http(s) validation
 - Planned: Add golden cross-provider handoff eval suite and address PR #35 CLI test notes
 - [x] Seed v1.5 and v2.0 Roadmap — `docs/plans/TH-Plan-Seed-v1-5-and-v2-0-Roadmap-2027-01.plan.md`
+- [x] Fix ticket-done workflow pr-number type — `docs/plans/TH-Plan-Fix-ticket-done-workflow-pr-number-type-2027-01.plan.md`
 
 ## Upcoming Milestones
 
