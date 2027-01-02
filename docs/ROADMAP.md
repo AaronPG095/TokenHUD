@@ -12,7 +12,6 @@
 - **Goal:** *(Locked behind `v1.4.0` `GREEN` re-audit gate)* Add live Claude Code & Cursor discovery parity, golden handoff evals, and UI settings controls for opt-in `HandoffRefiner`.
 - **Depends on:** v1.4.0
 - **Done when:** Multi-client discovery parity and golden handoff evals pass in CI.
-- [ ] Seed v1.5 and v2.0 Roadmap *(in progress)* — `docs/plans/TH-Plan-Seed-v1-5-and-v2-0-Roadmap-2027-01.plan.md`
 #### Phase 1: CI & Workflow Housekeeping (`P1`)
 - Planned: Fix `ticket-done.yml` `pull_request_target` `startup_failure` on GitHub Actions
 #### Phase 2: Multi-Client Handoff & Discovery Parity (`P2`)
@@ -33,6 +32,15 @@
 - [ ] Add threshold-triggered context-lifecycle handoff prompt/action in TokenHUD
 - [ ] Harden Windows package signing/release preflight checks and docs
 - [ ] Native macOS SwiftUI shell over `docs/provider-contracts.md` *(deferred: requires macOS/Xcode host)*
+
+### v2.1.0 — Cross-System Radar & Cost Telemetry Dashboard App *(System Radar, `2027-01-02`)*
+- **Status:** Planned
+- **Goal:** Deliver a local-first, read-only cross-system radar and cost telemetry dashboard app inside `TokenHUD` uniting `TokenHUD` token accounting (`tokens/PR` 14-day pilot with `ADW`), `ADW` fleet cycle times/WIP/review `pass%`, `Local-LLM-Router-Proxy` `/metrics/summary` (eligible cache hit rate, `$ saved`, zero-cost %, `p50/p95`), `MCP-Audit` redacted scan summaries, and `Context-Gatekeeper-MCP` host-side MCP schema overhead.
+- **Depends on:** v2.0.0
+- **Done when:** Dashboard renders all 5 local read-only sources without storing message content (ADR 0001), `tokens/PR` attribution is populated for a 14-day `ADW` pilot, and stale/offline source states fail gracefully.
+- [ ] Define read-only JSON contract adapters for `ADW`, `Local-LLM-Router-Proxy` `/metrics/summary`, `MCP-Audit`, and `Context-Gatekeeper-MCP`
+- [ ] Close the `tokens/PR = 0` attribution gap via a 14-day pilot with `ADW`
+- [ ] Build the cross-system radar & cost telemetry view with offline/stale source indicators and zero message-content capture
 
 ## Recently Shipped
 
