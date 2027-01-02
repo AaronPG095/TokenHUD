@@ -2,39 +2,50 @@
 
 ## Current Status
 
-- **Latest shipped:** v1.3.0 (Context Origin & Signed Release).
-- **Active milestone:** v1.4.0 (Stabilization & Hardening — `YELLOW` repo-health gate).
+- **Latest shipped:** v1.4.0 (Stabilization & Hardening).
+- **Active milestone:** v1.5.0 (Multi-Client Parity & Eval Harness).
 
 ## Active Milestone
 
-### v1.4.0 — Stabilization & Hardening
-- **Status:** In Progress
-- **Goal:** Clear all `P1` and `P2` findings from the `repo-health` audit (`dd03ba6`) so existing capabilities, CI, hooks, and modularization pass a **`GREEN` re-audit gate** before any `v1.5.0+` expansion.
-- **Depends on:** v1.3.0
-- **Done when:** `adw route`, `ticket-done.yml`, `adw-hook.mjs`, `HttpClient` reuse, `ContextOriginEstimator`, `AntigravityCatalog`, `MainWindow.Handoff.cs` extraction, and end-to-end CLI tests all pass cleanly and a fresh `repo-health` check returns `GREEN`.
-
-#### Phase 1: Tooling & CI Repair (`P1`)
-- [x] Fix `ticket.config.json` Codex profile schema, `ticket-done.yml` reusable workflow, and `adw-hook.mjs` universal-mode `handleStop` fallback — `docs/plans/TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12.plan.md`
-
-#### Phase 2: Core Correctness & Modularization (`P2`)
-- [x] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
-- [x] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
-
-## Upcoming Milestones
-
 ### v1.5.0 — Multi-Client Parity & Eval Harness
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** *(Locked behind `v1.4.0` `GREEN` re-audit gate)* Add live Claude Code & Cursor discovery parity, golden handoff evals, and UI settings controls for opt-in `HandoffRefiner`.
 - **Depends on:** v1.4.0
 - **Done when:** Multi-client discovery parity and golden handoff evals pass in CI.
+- [ ] Seed v1.5 and v2.0 Roadmap *(in progress)* — `docs/plans/TH-Plan-Seed-v1-5-and-v2-0-Roadmap-2027-01.plan.md`
+#### Phase 1: CI & Workflow Housekeeping (`P1`)
+- Planned: Fix `ticket-done.yml` `pull_request_target` `startup_failure` on GitHub Actions
+#### Phase 2: Multi-Client Handoff & Discovery Parity (`P2`)
+- Planned: Wire `HandoffAutoDetector` and `ClaudeCodeTranscriptReader` into `MainWindow.Handoff.cs` and add metadata-only Claude Code live discovery
+- Planned: Add Cursor handoff parity or document explicit ADR 0002 import-only capability boundary
+#### Phase 3: Settings UI & Golden Handoff Evals (`P2`)
+- Planned: Add Settings UI controls for opt-in `HandoffRefiner` (Enabled, Endpoint, Model) with http(s) validation
+- Planned: Add golden cross-provider handoff eval suite and address PR #35 CLI test notes
+- [x] Seed v1.5 and v2.0 Roadmap — `docs/plans/TH-Plan-Seed-v1-5-and-v2-0-Roadmap-2027-01.plan.md`
 
-### v2.0.0 — Autonomous Context Lifecycle & Native Shells
+## Upcoming Milestones
+
+### v2.0.0 — Autonomous Context Lifecycle & Signed Windows Polish
 - **Status:** Planned
-- **Goal:** *(Locked behind `v1.5.0`)* Signed Windows distribution polish and native macOS SwiftUI shell over `docs/provider-contracts.md`.
+- **Goal:** Add Windows-feasible context-lifecycle guardrails (threshold-triggered handoff action), Windows signing/release preflight polish over `Build-TokenHudPackage.ps1`, and keep the native macOS SwiftUI shell explicitly deferred until macOS/Xcode is available.
 - **Depends on:** v1.5.0
-- **Done when:** Signed Windows installer and native macOS shell share provider-neutral contracts.
+- **Done when:** Windows threshold-triggered handoff action and signing/release preflight checks pass in CI; macOS SwiftUI shell tracked for a macOS host.
+- [ ] Add threshold-triggered context-lifecycle handoff prompt/action in TokenHUD
+- [ ] Harden Windows package signing/release preflight checks and docs
+- [ ] Native macOS SwiftUI shell over `docs/provider-contracts.md` *(deferred: requires macOS/Xcode host)*
 
 ## Recently Shipped
+
+### v1.4.0 — Stabilization & Hardening
+- **Status:** Shipped
+- **Goal:** Clear all `P1` and `P2` findings from the `repo-health` audit (`dd03ba6`) so existing capabilities, CI, hooks, and modularization pass a **`GREEN` re-audit gate** before any `v1.5.0+` expansion.
+- **Depends on:** v1.3.0
+- **Done when:** `adw route`, `ticket-done.yml`, `adw-hook.mjs`, `HttpClient` reuse, `ContextOriginEstimator`, `AntigravityCatalog`, `MainWindow.Handoff.cs` extraction, and end-to-end CLI tests all pass cleanly and a fresh `repo-health` check returns `GREEN`.
+#### Phase 1: Tooling & CI Repair (`P1`)
+- [x] Fix `ticket.config.json` Codex profile schema, `ticket-done.yml` reusable workflow, and `adw-hook.mjs` universal-mode `handleStop` fallback — `docs/plans/TH-Plan-Stabilize-ADW-Tooling-And-CI-2026-12.plan.md`
+#### Phase 2: Core Correctness & Modularization (`P2`)
+- [x] Reuse shared `HttpClient` in `MainWindow`, fix `ContextOriginEstimator` `< 8k` 45% cap, fix `AntigravityCatalog` backslash unescape & case-insensitive merge, and add timeout/invalid-JSON refiner tests — `docs/plans/TH-Plan-Core-Correctness-Hardening-2026-12.plan.md`
+- [x] Extract Handoff UI handlers into `MainWindow.Handoff.cs` and add end-to-end `tokenhud-cli` subprocess tests — `docs/plans/TH-Plan-Modularize-Handoff-And-Cli-Tests-2026-12.plan.md`
 
 ### v1.3.0 — Context Origin & Signed Release
 - **Status:** Shipped
@@ -69,7 +80,7 @@
 
 ## Backlog (Unassigned)
 
-- [ ] Native macOS SwiftUI shell once `v1.5.0` completes
+_None currently assigned._
 
 ## Standing Principles
 

@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Seed v1.5 and v2.0 Roadmap
 ticket: https://app.notion.com/p/TH-Plan-Feature-Seed-v1-5-and-v2-0-Roadmap-4490b9c6786f81e8bc6fc5e97a55e1c0
-status: planned
+status: in-progress
 priority: high
 state: 
 due: 
@@ -11,6 +11,8 @@ impact: minor
 dependsOn: 
 devTicketKey: TH:TH-Plan-Seed-v1-5-and-v2-0-Roadmap-2027-01
 agent: Codex
+branch: codex/v1-5-seed-roadmap
+worktree: TokenHUD
 ---
 # Seed v1.5 and v2.0 Roadmap
 
@@ -31,13 +33,13 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `docs/ROADMAP.md` records `v1.4.0` under Recently Shipped and defines concrete phase checkboxes for `v1.5.0` and `v2.0.0` (with no duplicate macOS SwiftUI backlog bullet).
-- [ ] AC2: `adw roadmap lint --strict` exits 0 with 0 warnings.
+- [x] AC1: `docs/ROADMAP.md` records `v1.4.0` under Recently Shipped and defines concrete phase checkboxes for `v1.5.0` and `v2.0.0` (with no duplicate macOS SwiftUI backlog bullet). verified: Inspected git diff docs/ROADMAP.md: v1.4.0 under Recently Shipped, v1.5.0 Phases 1-3 and v2.0.0 items added, duplicate macOS backlog line replaced with None currently assigned.
+- [x] AC2: `adw roadmap lint --strict` exits 0 with 0 warnings. verified: adw roadmap lint --strict exited 0 (89 lines, 0 warning(s)).
 
 ## Steps
 
-- [ ] Update `docs/ROADMAP.md` with structured `v1.5.0` and `v2.0.0` phases and remove the duplicate macOS backlog bullet (AC1)
-- [ ] Verify `adw roadmap lint --strict` passes with 0 warnings (AC2)
+- [x] Update `docs/ROADMAP.md` with structured `v1.5.0` and `v2.0.0` phases and remove the duplicate macOS backlog bullet (AC1)
+- [x] Verify `adw roadmap lint --strict` passes with 0 warnings (AC2)
 
 ## Risks
 
