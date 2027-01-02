@@ -1,7 +1,7 @@
 ---
 title: Plan - Bug: Fix ticket-done workflow pr-number type
 ticket: https://app.notion.com/p/TH-Plan-Bug-Fix-ticket-done-workflow-pr-number-type-4490b9c6786f81ed92cbf945b718c508
-status: in-progress
+status: shipped
 priority: high
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: codex-astra-ticket-done-fix
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: c9fc346ef1bc6409b43a3101c00e1cd4d4000b87ab57e3adbb16415b2ecd350f
+pr: https://github.com/AaronPG095/TokenHUD/pull/37
 ---
 # Fix ticket-done workflow pr-number type
 
