@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Seed v1.5 and v2.0 Roadmap
 ticket: https://app.notion.com/p/TH-Plan-Feature-Seed-v1-5-and-v2-0-Roadmap-4490b9c6786f81e8bc6fc5e97a55e1c0
-status: in-progress
+status: shipped
 priority: high
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: codex-astra-seed-roadmap-r2
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 351a1b062047c3184b135d0bb2085e8e8b85c8754b7be7735f1e7ec4b23e473e
+pr: https://github.com/AaronPG095/TokenHUD/pull/36
 ---
 # Seed v1.5 and v2.0 Roadmap
 
