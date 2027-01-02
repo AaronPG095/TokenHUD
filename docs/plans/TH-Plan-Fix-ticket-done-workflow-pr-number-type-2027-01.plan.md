@@ -13,6 +13,12 @@ devTicketKey: TH:TH-Plan-Fix-ticket-done-workflow-pr-number-type-2027-01
 agent: Codex
 branch: codex/v1-5-fix-ticket-done
 worktree: TokenHUD
+reviewedBy: Codex
+reviewVerdict: pass
+reviewSession: codex-astra-ticket-done-fix
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: c9fc346ef1bc6409b43a3101c00e1cd4d4000b87ab57e3adbb16415b2ecd350f
 ---
 # Fix ticket-done workflow pr-number type
 
@@ -55,3 +61,4 @@ None
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2027-01-02 12:42 UTC, Codex (review: pass): Confirmed pr-number uses format('{0}', ...), ROADMAP.md contains one entry for the fix, and only the three intended files changed. [reviewer: codex-astra-ticket-done-fix]
